@@ -1,0 +1,4 @@
+.staticrypt.json
+commas-tools-password.txt
+*.pem
+.env

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BNPL application console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F7FB;
+    --card: #FFFFFF;
+    --ink: #0F1B2D;
+    --muted: #5B6880;
+    --line: #DDE3EE;
+    --brand: #2F6BE8;
+    --brand-soft: #EAF1FE;
+    --ok: #17794A;
+    --ok-soft: #E4F4EB;
+    --warn: #9A6200;
+    --warn-soft: #FDF3DC;
+    --bad: #B42330;
+    --bad-soft: #FBE7E9;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.5;
+    padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .top {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 12px; padding: 20px 0 14px;
+  }
+  .brand { font-weight: 700; font-size: 18px; letter-spacing: -0.01em; }
+  .brand span { color: var(--brand); }
+  nav.pages { display: flex; gap: 6px; background: #E8ECF4; padding: 4px; border-radius: 8px; }
+  nav.pages button {
+    font: inherit; font-weight: 500; border: 0; background: transparent; color: var(--muted);
+    padding: 7px 14px; border-radius: 6px; cursor: pointer;
+  }
+  nav.pages button[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(15,27,45,.12); }
+  button:focus-visible, input:focus, select:focus, textarea:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+  .page { display: none; }
+  .page.on { display: block; }
+  .two { display: grid; grid-template-columns: 1.05fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .card + .card { margin-top: 16px; }
+  h2 { font-size: 15px; margin: 0 0 4px; font-weight: 600; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 4px; font-weight: 500; }
+  input[type=text], input[type=month], input[type=email], select, textarea {
+    width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--line);
+    border-radius: 6px; background: #fff; color: var(--ink);
+  }
+  textarea { min-height: 220px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12.5px; line-height: 1.55; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }
+  .toggle { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid #F0F2F7; }
+  .toggle:last-child { border-bottom: 0; }
+  .toggle input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--brand); flex: none; }
+  .toggle small { display: block; color: var(--muted); font-size: 12.5px; }
+  .verdict { border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; border: 1px solid; }
+  .verdict.ok { background: var(--ok-soft); border-color: #B7E0C7; color: var(--ok); }
+  .verdict.bad { background: var(--bad-soft); border-color: #F1B8BF; color: var(--bad); }
+  .verdict strong { display: block; font-size: 16px; margin-bottom: 2px; }
+  .verdict ul { margin: 8px 0 0; padding-left: 18px; color: var(--ink); }
+  .doc { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+  .doc header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .doc h3 { font-size: 13.5px; margin: 0; font-weight: 600; }
+  .pill { font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); }
+  .pill.warn { background: var(--warn-soft); color: var(--warn); }
+  .pill.bad { background: var(--bad-soft); color: var(--bad); }
+  .pill.idle { background: #EEF1F6; color: var(--muted); }
+  .rule { font-size: 12.5px; color: var(--muted); margin: 6px 0 8px; }
+  .never { font-size: 12.5px; color: var(--bad); margin: 0; }
+  .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0 14px; }
+  .month { border: 1px solid var(--line); border-radius: 8px; padding: 8px; text-align: center; font-size: 12.5px; }
+  .month.in { background: var(--brand-soft); border-color: #BFD3F8; color: var(--brand); font-weight: 600; }
+  .month.apply { background: #F2F3F6; color: var(--muted); }
+  @media (max-width: 600px) { .timeline { grid-template-columns: repeat(2, 1fr); } }
+  .btn {
+    font: inherit; font-weight: 600; border: 0; background: var(--brand); color: #fff;
+    padding: 9px 16px; border-radius: 6px; cursor: pointer;
+  }
+  .btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+  .row-btns { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+  .status { color: var(--muted); font-size: 12.5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  .no { color: var(--bad); }
+  .yes { color: var(--ok); }
+  .dl { color: var(--muted); font-size: 12.5px; margin-top: 10px; }
+  .steps { margin: 6px 0 8px; padding-left: 18px; font-size: 13px; }
+  .steps li { margin-bottom: 3px; }
+  .where { font-size: 12.5px; color: var(--muted); margin: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">Commas <span>BNPL</span> console</div>
+    <nav class="pages" role="tablist">
+      <button role="tab" aria-selected="true" data-page="p1">1 · Check the application</button>
+      <button role="tab" aria-selected="false" data-page="p2">2 · Send the checklist</button>
+    </nav>
+  </div>
+
+  <!-- PAGE 1 -->
+  <section class="page on" id="p1">
+    <div class="two">
+      <div>
+        <div class="card">
+          <h2>Entity and offer</h2>
+          <p class="sub">Everything below must sit under one LLC, verified in Persona.</p>
+          <div class="field">
+            <label for="entity">Legal entity (LLC name)</label>
+            <input type="text" id="entity" placeholder="e.g. Totally Renovated Homes, LLC">
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <label for="appMonth">Month they apply</label>
+              <input type="month" id="appMonth" value="2026-11">
+            </div>
+            <div class="field">
+              <label for="offerLive">Offer live and selling</label>
+              <select id="offerLive">
+                <option value="yes">Yes, established</option>
+                <option value="no">Brand new (under 3 months)</option>
+              </select>
+            </div>
+          </div>
+          <div class="toggle"><input type="checkbox" id="approved"><label for="approved">Approved in Commas, and withdrawals turned on<small>Both must be on, or nothing gets screened.</small></label></div>
+          <div class="toggle"><input type="checkbox" id="rightOrg"><label for="rightOrg">Applying from the account that will sell<small>We can't move the application to another account.</small></label></div>
+          <div class="toggle"><input type="checkbox" id="persona"><label for="persona">Owner verified in Persona for this LLC<small>Check the org owner and Persona KYC in the console.</small></label></div>
+          <div class="toggle"><input type="checkbox" id="months"><label for="months">Processing in each of the 3 full months before the application month<small>Verify this in the console Payments tab, not from memory.</small></label></div>
+          <div class="toggle"><input type="checkbox" id="payout"><label for="payout">Payout account connected<small>Console: Organization &gt; Dots Account. Shows "No Dots account connected" when missing.</small></label></div>
+        </div>
+
+        <div class="card">
+          <h2>Documents</h2>
+          <p class="sub">Three full months before the application month. Bank statements, agreement and website must name the same LLC.</p>
+          <div class="timeline" id="timeline"></div>
+
+          <div class="doc" data-doc="bank">
+            <header><h3>Bank statements</h3><span class="pill idle" data-pill>Not set</span></header>
+            <div class="rule">Bank's own PDF, all pages, under their LLC, no screenshots or exports.</div>
+            <div class="field"><label>Status</label>
+              <select data-status><option value="">Choose</option><option value="ok">Bank PDF, all pages</option><option value="bad">Screenshot, export, or missing months</option></select></div>
+            <div class="field"><label>Name on statements</label><input type="text" data-name placeholder="Name exactly as printed"></div>
+          </div>
+
+          <div class="doc" data-doc="processor">
+            <header><h3>Processor balance</h3><span class="pill idle" data-pill>Not set</span></header>
+            <div class="rule">Stripe or Whop balance summary, no filters. Payout lists and filtered views fail.</div>
+            <div class="field"><label>Status</label>
+              <select data-status><option value="">Choose</option><option value="ok">Balance summary, no filters</option><option value="bad">Payout list or filtered view</option></select></div>
+          </div>
+
+          <div class="doc" data-doc="disputes">
+            <header><h3>Disputes page</h3><span class="pill idle" data-pill>Not set</span></header>
+            <div class="rule">Screenshot of the disputes page, no filters.</div>
+            <div class="field"><label>Status</label>
+              <select data-status><option value="">Choose</option><option value="ok">Unfiltered disputes page</option><option value="bad">Filtered view or seller summary</option></select></div>
+          </div>
+
+          <div class="doc" data-doc="agreement">
+            <header><h3>Customer agreement</h3><span class="pill idle" data-pill>Not set</span></header>
+            <div class="rule">Their own customer terms that name their LLC. Stripe's terms and blank templates fail.</div>
+            <div class="field"><label>Status</label>
+              <select data-status><option value="">Choose</option><option value="ok">Their terms, names their LLC</option><option value="bad">Stripe terms or blank template</option></select></div>
+            <div class="field"><label>Name on agreement</label><input type="text" data-name placeholder="Name exactly as written"></div>
+          </div>
+
+          <div class="doc" data-doc="website">
+            <header><h3>Website</h3><span class="pill idle" data-pill>Not set</span></header>
+            <div class="rule">Shows their DBA or LLC and works as a real business site. Checkout-only links fail.</div>
+            <div class="field"><label>Status</label>
+              <select data-status><option value="">Choose</option><option value="ok">Live business site</option><option value="bad">Checkout link only, broken, placeholder</option></select></div>
+            <div class="field"><label>Name on website</label><input type="text" data-name placeholder="DBA or LLC shown"></div>
+          </div>
+
+          <div class="toggle"><input type="checkbox" id="sizes"><label for="sizes">Every file under 3.5 MB<small>Upload everything, then press rescreen once.</small></label></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="verdict" id="verdict"></div>
+        <div class="card">
+          <h2>Rules that trip applications</h2>
+          <table>
+            <tr><th>Rule</th><th>Why</th></tr>
+            <tr><td>One LLC per application</td><td>Each LLC is reviewed on its own. Mixing LLCs or combining two Commas accounts stalls review.</td></tr>
+            <tr><td>New offer + new LLC</td><td>Start on card for 3 months, then apply. That is the growth path.</td></tr>
+            <tr><td>BNPL elsewhere</td><td>Approvals from other providers don't carry over.</td></tr>
+            <tr><td>Wise, Mercury, Relay</td><td>Monthly PDF statements are fine.</td></tr>
+          </table>
+          <p class="dl">Program thresholds vary by lender. Confirm current criteria before promising any program or amount.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section class="page" id="p2">
+    <div class="two">
+      <div class="card">
+        <h2>Customer checklist</h2>
+        <p class="sub">Fill in the blanks, copy, and send. Every line names the same LLC.</p>
+        <div class="grid2">
+          <div class="field"><label for="ownerName">Legal owner</label><input type="text" id="ownerName" placeholder="Full name"></div>
+          <div class="field"><label for="ownerEmail">Email used on the call</label><input type="email" id="ownerEmail" placeholder="name@company.com"></div>
+        </div>
+        <div class="field"><label for="entity2">Legal entity</label><input type="text" id="entity2" placeholder="LLC name as filed"></div>
+        <div class="field"><label for="payoutBank">Payout bank</label><input type="text" id="payoutBank" placeholder="Bank name and last four digits"></div>
+        <div class="row-btns">
+          <button class="btn" id="genMsg">Generate message</button>
+          <button class="btn ghost" id="copyMsg">Copy</button>
+          <span class="status" id="msgStatus"></span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Message</h2>
+        <textarea id="out" readonly></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Document guide for the customer</h2>
+      <p class="sub">Send this with the checklist if they ask what to upload. Follow the steps for each document.</p>
+      <div class="doc">
+        <header><h3>Bank statements</h3><span class="pill ok">Works</span></header>
+        <p class="where">Works: bank's own PDF under the LLC, all pages, all three months.</p>
+        <ol class="steps">
+          <li>Log into the business bank account on the bank's website or app.</li>
+          <li>Open Statements (or Documents) and select the business account.</li>
+          <li>Download the monthly PDF for each of the three full months.</li>
+          <li>Confirm the LLC name prints on every page.</li>
+        </ol>
+        <p class="never">Won't work: screenshots, exports, or missing months. Mercury, Wise, and Relay monthly PDFs are fine.</p>
+      </div>
+      <div class="doc">
+        <header><h3>Processor balance</h3><span class="pill ok">Works</span></header>
+        <p class="where">Works: Stripe or Whop balance summary, no filters.</p>
+        <ol class="steps">
+          <li><strong>Stripe:</strong> go to Reporting, then Balance summary (dashboard.stripe.com/reports/balance).</li>
+          <li>Set the date range to the three full months.</li>
+          <li>Click Export in the upper-right corner, choose PDF, then Summary if asked.</li>
+          <li><strong>Whop:</strong> open the balance page and export a balance summary for the same months.</li>
+          <li>Leave every filter off.</li>
+        </ol>
+        <p class="never">Won't work: payout lists or filtered views.</p>
+      </div>
+      <div class="doc">
+        <header><h3>Disputes</h3><span class="pill ok">Works</span></header>
+        <p class="where">Works: disputes page screenshot, no filters.</p>
+        <ol class="steps">
+          <li>In the Stripe Dashboard, search "Disputes" in the top search bar and open the list.</li>
+          <li>Set the date range to the same three months.</li>
+          <li>Screenshot the full page with no filters or search terms applied.</li>
+        </ol>
+        <p class="never">Won't work: filtered views or seller summaries.</p>
+      </div>
+      <div class="doc">
+        <header><h3>Agreement</h3><span class="pill ok">Works</span></header>
+        <p class="where">Works: names their LLC, in their own customer terms.</p>
+        <ol class="steps">
+          <li>Open the Terms, Terms of Service, or Terms of Sale link in your website footer.</li>
+          <li>Or open the Refund Policy link on your checkout page.</li>
+          <li>Confirm the LLC is named in the document.</li>
+          <li>If it isn't, send a signed customer agreement that names the LLC.</li>
+        </ol>
+        <p class="never">Won't work: Stripe's terms or blank templates.</p>
+      </div>
+      <div class="doc">
+        <header><h3>Website</h3><span class="pill ok">Works</span></header>
+        <p class="where">Works: a live business site showing the DBA or LLC.</p>
+        <ol class="steps">
+          <li>Send your live homepage URL and your offer page URL.</li>
+          <li>Both should load on desktop and on a phone.</li>
+          <li>The footer shows the LLC or DBA and links to your terms.</li>
+        </ol>
+        <p class="never">Won't work: a checkout link only, a broken page, or a placeholder.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const $ = id => document.getElementById(id);
+
+  // Tabs
+  document.querySelectorAll("nav.pages button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("nav.pages button").forEach(b => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
+      document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === btn.dataset.page));
+    });
+  });
+
+  // Last three full months before application month
+  function threeMonths(ym) {
+    const [y, m] = ym.split("-").map(Number);
+    const names = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const out = [];
+    for (let i = 3; i >= 1; i--) {
+      let mm = m - i, yy = y;
+      while (mm <= 0) { mm += 12; yy -= 1; }
+      out.push(names[mm - 1] + " " + yy);
+    }
+    const applyLabel = names[m - 1] + " " + y;
+    return { months: out, apply: applyLabel };
+  }
+
+  function renderTimeline() {
+    const t = threeMonths($("appMonth").value || "2026-11");
+    const el = $("timeline");
+    el.innerHTML = "";
+    t.months.forEach(label => {
+      const d = document.createElement("div");
+      d.className = "month in";
+      d.textContent = label;
+      el.appendChild(d);
+    });
+    const a = document.createElement("div");
+    a.className = "month apply";
+    a.textContent = "Apply: " + t.apply;
+    el.appendChild(a);
+  }
+
+  function checkDocs() {
+    const entity = $("entity").value.trim().toLowerCase();
+    const result = {};
+    document.querySelectorAll(".doc").forEach(doc => {
+      const status = doc.querySelector("[data-status]").value;
+      const nameEl = doc.querySelector("[data-name]");
+      const pill = doc.querySelector("[data-pill]");
+      let state = "idle", label = "Not set", problem = null;
+      if (status === "ok") { state = "ok"; label = "Works"; }
+      if (status === "bad") { state = "bad"; label = "Fails"; problem = doc.querySelector("h3").textContent + " does not meet the rule."; }
+      if (nameEl && nameEl.value.trim() && entity) {
+        const n = nameEl.value.trim().toLowerCase();
+        if (!n.includes(entity.replace(/,?\s*(llc|inc\.?)$/i, "").trim()) && !entity.includes(n)) {
+          state = "bad"; label = "Name mismatch";
+          problem = doc.querySelector("h3").textContent + " name does not match the LLC.";
+        }
+      }
+      pill.className = "pill " + (state === "idle" ? "idle" : state === "ok" ? "ok" : "bad");
+      pill.textContent = label;
+      result[doc.dataset.doc] = { state, problem, status };
+    });
+    return result;
+  }
+
+  function evaluate() {
+    const blockers = [];
+    if (!$("entity").value.trim()) blockers.push("Enter the legal entity name.");
+    if ($("offerLive").value === "no") blockers.push("Brand-new offer: run on card for 3 months, then apply.");
+    if (!$("approved").checked) blockers.push("Approval and withdrawals must both be on.");
+    if (!$("rightOrg").checked) blockers.push("Apply from the account that will sell.");
+    if (!$("persona").checked) blockers.push("Owner must be verified in Persona for this LLC.");
+    if (!$("months").checked) blockers.push("Need processing in each of the 3 full months.");
+    if (!$("payout").checked) blockers.push("Connect a payout account.");
+    if (!$("sizes").checked) blockers.push("Confirm every file is under 3.5 MB.");
+
+    const docs = checkDocs();
+    Object.entries(docs).forEach(([k, d]) => {
+      if (d.state === "idle") blockers.push("Set the status for " + k + ".");
+      if (d.problem) blockers.push(d.problem);
+    });
+
+    const v = $("verdict");
+    if (blockers.length === 0) {
+      v.className = "verdict ok";
+      v.innerHTML = "<strong>Ready to apply</strong>Every gate and document passes. Submit from the account that will sell.";
+    } else {
+      v.className = "verdict bad";
+      v.innerHTML = "<strong>Not ready · " + blockers.length + " to fix</strong><ul>" +
+        blockers.map(b => "<li>" + b + "</li>").join("") + "</ul>";
+    }
+  }
+
+  ["entity","offerLive","approved","rightOrg","persona","months","payout","sizes"].forEach(id => {
+    $(id).addEventListener("input", evaluate);
+    $(id).addEventListener("change", evaluate);
+  });
+  $("appMonth").addEventListener("input", () => { renderTimeline(); evaluate(); });
+  document.querySelectorAll(".doc select, .doc input").forEach(el => {
+    el.addEventListener("input", evaluate);
+    el.addEventListener("change", evaluate);
+  });
+
+  // Customer message
+  function buildMsg() {
+    const entity = $("entity2").value.trim() || "[Legal entity]";
+    const owner = $("ownerName").value.trim() || "[Legal owner]";
+    const email = $("ownerEmail").value.trim() || "[email used on the call]";
+    const bank = $("payoutBank").value.trim() || "[payout bank details]";
+    return [
+      "Keep the legal entity and ownership information consistent throughout. The ID and bank statements go through the secure onboarding upload.",
+      "",
+      "Here is exactly what we need to finish your account:",
+      "",
+      "1. Log into Commas using " + email + ". In the dashboard's bottom pop-up, click \"View all\" to open the onboarding checklist.",
+      "2. " + owner + " needs to complete identity verification personally, since they are the legal owner. Have a driver's license or passport ready, plus a live selfie through Persona.",
+      "3. Upload the articles of incorporation and EIN document for " + entity + ".",
+      "4. Upload the last 3 full months of business bank statements for that same entity. Use the bank's own PDF, all pages. Statements are required, not just account details.",
+      "5. Confirm the payout account (" + bank + ") is connected under Organization > Dots Account.",
+      "6. Complete the platform agreement when it arrives.",
+      "",
+      "Reference: Commas login: commas.com | Commas BNPL: commasbnpl.com"
+    ].join("\n");
+  }
+  $("genMsg").addEventListener("click", () => {
+    $("out").value = buildMsg();
+    $("msgStatus").textContent = "Generated.";
+  });
+  $("copyMsg").addEventListener("click", async () => {
+    if (!$("out").value) $("out").value = buildMsg();
+    try {
+      await navigator.clipboard.writeText($("out").value);
+      $("msgStatus").textContent = "Copied.";
+    } catch (e) {
+      $("out").select();
+      $("msgStatus").textContent = "Copy failed. Text is selected.";
+    }
+  });
+
+  renderTimeline();
+  evaluate();
+  $("out").value = buildMsg();
+</script>
+</body>
+</html>
