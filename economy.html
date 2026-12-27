@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commas & the economy: how money moves online</title>
+<meta name="description" content="How card payments move from buyer to payout, the four silent leaks in online businesses, and where Commas fits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="index.html">Commas <span>Payments</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="payments-education.html">Payments 101</a>
+      <a href="economy.html" aria-current="page">Commas &amp; Economy</a>
+      <a href="level-up.html">Level Up</a>
+      <a href="million-dollar-agent.html">Million-Dollar Agent</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Commas &amp; the economy</p>
+    <h1>Where Commas weaves into how money moves online.</h1>
+    <p class="lead">Every online sale passes through a chain of banks, networks, and software before it reaches the seller. Along the way, money leaks. Here's the chain, the leaks, and the places Commas fits.</p>
+  </section>
+
+  <section class="section" aria-labelledby="flow-h">
+    <div class="section-head">
+      <h2 id="flow-h">How a card payment moves</h2>
+      <p>A card sale is a conversation between several parties that takes seconds to approve and days to settle.</p>
+    </div>
+    <div class="flow" role="img" aria-label="Money flow: buyer, checkout, gateway and processor, card network, issuing bank, then back through the acquirer to the merchant payout.">
+      <div class="node"><b>Buyer</b><small>Enters a card or picks a payment method</small></div>
+      <div class="node accent"><b>Checkout</b><small>Where the sale is won or lost</small></div>
+      <div class="node accent"><b>Gateway &amp; processor</b><small>Sends the request and handles the sale</small></div>
+      <div class="node"><b>Card network</b><small>Visa, Mastercard, Amex, and others route it</small></div>
+      <div class="node"><b>Issuing bank</b><small>The buyer's bank approves or declines</small></div>
+      <div class="node"><b>Acquirer</b><small>The merchant's bank receives settled funds</small></div>
+      <div class="node accent"><b>Merchant payout</b><small>Pending, then available, then the bank</small></div>
+    </div>
+    <p class="flow-back"><b>Two directions.</b> The approval request travels out to the issuing bank in seconds. The money travels back later, at settlement, and each party along the way takes its fee: interchange for the issuer, network fees for the card network, and markup for the processor.</p>
+    <div class="grid grid-3" style="margin-top:20px">
+      <div class="card"><h3>Authorization</h3><p>The bank checks the card is valid and has funds. It holds the money but doesn't move it. A decline here is where retry logic matters.</p></div>
+      <div class="card"><h3>Capture and settlement</h3><p>Capture confirms the charge. Settlement is when funds move from the network to the processor and the sale is final on that side.</p></div>
+      <div class="card"><h3>Payout</h3><p>Money leaves the processor balance for the seller's bank. Timing depends on the account and its risk profile, so confirm it per account.</p></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="who-h">
+    <div class="section-head">
+      <h2 id="who-h">Who this economy is made of</h2>
+      <p>Coaches, creators, course sellers, agencies, and SaaS teams sell knowledge, access, and services online. Their product is delivered over time, often on subscriptions or payment plans, often at high ticket prices. That makes them unusually exposed to what happens after the first click.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="leaks-h">
+    <div class="section-head">
+      <h2 id="leaks-h">The four silent leaks</h2>
+      <p>These rarely show up as one line on a statement. They show up as revenue that was earned and never collected, or collected and then lost.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <span class="num">Leak 01</span>
+        <h3>Failed renewals and involuntary churn</h3>
+        <p>A member's card expires, hits a limit, or times out. Nobody retries it well, and nobody sends a same-day note. The member didn't choose to leave, but they're gone. On payment plans, this hides after month one.</p>
+      </div>
+      <div class="card">
+        <span class="num">Leak 02</span>
+        <h3>Avoidable chargebacks and disputes</h3>
+        <p>A buyer doesn't recognize the name on the statement, can't find how to cancel, or waits too long for a refund. The dispute brings a fee, counts toward the dispute ratio, and takes time to fight.</p>
+      </div>
+      <div class="card">
+        <span class="num">Leak 03</span>
+        <h3>Pay-in-full checkout drop-off</h3>
+        <p>A high-ticket offer paid in full only sells to people who have that amount free today. A strong closer plus a pay-in-full-only checkout still loses yeses at the last step.</p>
+      </div>
+      <div class="card">
+        <span class="num">Leak 04</span>
+        <h3>Fragmented fee stacks</h3>
+        <p>Checkout in one tool, the course in another, community access in a third, billing somewhere else. Each adds a fee or a monthly bill, and nobody can say what one sale really costs to collect.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="weave-h">
+    <div class="section-head">
+      <h2 id="weave-h">Where Commas weaves in</h2>
+      <p>Commas sits at the checkout, processing, and payout part of the chain, and connects it to the places a seller delivers and sells.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Unified checkout and a clear structure</h3>
+        <p>Products, payment links, subscriptions, customers, and payouts in one place, with the wider toolkit for webinars, communities, and affiliates. We show fees on the transaction, so the cost of getting paid is easier to see. Your exact rate is on your pricing sheet.</p>
+      </div>
+      <div class="card">
+        <h3>Payment recovery</h3>
+        <p>When a payment is declined at authorization, retry and decline logic works on it. Paired with card updater and dunning emails, the goal is to win back buyers who already said yes. Confirm which recovery features are on for your account.</p>
+      </div>
+      <div class="card">
+        <h3>Buyer financing and payment plans</h3>
+        <p>Give buyers more than one way to pay. A payment plan pays the seller as each installment clears, and the seller manages missed installments. With buyer financing, a lender pays the seller, minus its fee, and the buyer repays the lender. Approval is always the lender's decision.</p>
+      </div>
+      <div class="card">
+        <h3>1:1 operator support</h3>
+        <p>Switching is done carefully: one offer first, a test purchase as a real buyer, and a person helping through the handoff. We go line by line through a real statement with you.</p>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-top:24px">
+      <table>
+        <thead><tr><th>Leak</th><th>What to look at</th><th>Where Commas helps</th></tr></thead>
+        <tbody>
+          <tr><td>Failed renewals</td><td>90 days of failed payments, and how many buyers came back</td><td>Retry and decline logic, subscriptions with update-method controls</td></tr>
+          <tr><td>Avoidable disputes</td><td>Statement descriptor, refund speed, cancellation flow</td><td>Disputes area; you send your evidence, we add ours</td></tr>
+          <tr><td>Pay-in-full drop-off</td><td>Buyers who said yes but couldn't pay the full ticket</td><td>Payment plans and buyer financing on eligible offers</td></tr>
+          <tr><td>Fragmented fees</td><td>Every bill between checkout and delivery</td><td>Checkout, products, and delivery tools connected in one place</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="honest-h">
+    <div class="section-head">
+      <h2 id="honest-h">The honest parts</h2>
+    </div>
+    <div class="prose">
+      <ul class="clean">
+        <li><strong>Reserves exist, and they are risk-based.</strong> Some accounts have a reserve. You should be able to see the amount, the reason, and when it comes off.</li>
+        <li><strong>Approvals are decided by underwriting and lenders.</strong> No one can promise an account approval or a buyer's financing approval.</li>
+        <li><strong>Dispute outcomes belong to the issuer.</strong> Clear terms, fast refunds, alerts, and good evidence improve your position. They don't guarantee a result.</li>
+        <li><strong>Fees and payout timing depend on the account.</strong> Confirm them on the pricing sheet and in the account before relying on them.</li>
+      </ul>
+      <div class="actions">
+        <a class="btn secondary" href="payments-education.html">Learn the terms behind this</a>
+        <a class="btn secondary" href="level-up.html">See how AEs diagnose the leaks</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-wrap">
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="payments-education.html">Payments 101</a>
+      <a href="economy.html">Commas &amp; Economy</a>
+      <a href="level-up.html">Level Up</a>
+      <a href="million-dollar-agent.html">Million-Dollar Agent</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+    <p>General education, not tax, legal, or financial advice. Fees, timing, and program terms change and must be confirmed for each account.</p>
+    <p>Nothing on this site is an approval, a rate quote, a payout date, or a promise about a dispute outcome.</p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

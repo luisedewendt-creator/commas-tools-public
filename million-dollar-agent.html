@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Million-dollar agent: the math of a compounding book</title>
+<meta name="description" content="Compounding volume, the four levers of a 7-figure payments agent, an editable income calculator, and a 90-day roadmap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="index.html">Commas <span>Payments</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="payments-education.html">Payments 101</a>
+      <a href="economy.html">Commas &amp; Economy</a>
+      <a href="level-up.html">Level Up</a>
+      <a href="million-dollar-agent.html" aria-current="page">Million-Dollar Agent</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Million-dollar agent</p>
+    <h1>How to make millions as an agent.</h1>
+    <p class="lead">In payments, income compounds when you keep the accounts you win. The math is simple: accounts added, volume per account, how long they stay, and what you earn on that volume. Everything below is a model you can edit, not a comp plan.</p>
+  </section>
+
+  <section class="section" aria-labelledby="compound-h">
+    <div class="section-head">
+      <h2 id="compound-h">Compounding volume vs one-off deals</h2>
+    </div>
+    <div class="grid grid-2">
+      <div class="prose">
+        <p>A transactional seller starts every month at zero. Close a deal, get paid once, start again. Income tracks effort in a straight line, and a slow month resets it.</p>
+        <p>A payments agent or AE who earns on ongoing processing volume is different. A merchant who processes every month keeps paying every month, as long as they stay and keep their volume with you. Each new account adds to the ones already there.</p>
+        <p>That's why retained books beat one-off deals. The work of winning an account is paid for once, and the volume can keep producing. It also means retention is part of selling: an account that signs and never processes, or leaves after two months, doesn't compound.</p>
+      </div>
+      <div class="card">
+        <h3>The book equation</h3>
+        <p style="color:var(--ink)">Monthly income ≈ active accounts × average monthly volume per account × (1 + financing lift) × your effective rate on volume.</p>
+        <ul class="clean" style="margin-top:12px">
+          <li><strong>Active accounts</strong> grow with new closes and shrink with churn.</li>
+          <li><strong>Volume per account</strong> grows when a merchant moves more of its sales over, or adds financing.</li>
+          <li><strong>Your effective rate</strong> depends on your actual agreement. Enter your own number.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="levers-h">
+    <div class="section-head">
+      <h2 id="levers-h">The four levers</h2>
+      <p>Each lever moves one part of the equation.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <span class="num">Lever 01 · Volume per account</span>
+        <h3>Deal size and whale accounts</h3>
+        <p>One merchant processing $50K to $500K+ a month can outweigh dozens of small accounts. Enterprise-level volume often starts around $50K a month. Qualify for volume early, and plan which offer moves first so a signed account becomes a fully migrated one.</p>
+      </div>
+      <div class="card">
+        <span class="num">Lever 02 · Financing lift</span>
+        <h3>BNPL and buyer financing</h3>
+        <p>When buyers who couldn't pay in full can finance, the merchant can process sales it would have lost. That expands volume on accounts you already have, without finding a new merchant. Size the lift with the qualifier and the impact calculator, and never promise approvals.</p>
+      </div>
+      <div class="card">
+        <span class="num">Lever 03 · Accounts per month</span>
+        <h3>Referral and broker ecosystems</h3>
+        <p>Partnerships with financing brokers, referral partners, masterminds, and events can turn one introducer into many merchants. Bring a hit list of named people to partner calls, and keep each referral's stage current in the shared tracker.</p>
+      </div>
+      <div class="card">
+        <span class="num">Lever 04 · Close rate and inbound</span>
+        <h3>Content and outbound flywheel</h3>
+        <p>Teach payments like an operator on X: leaks, failed cards, disputes, reserves. Educational posts get saved and shared, and inbound conversations start with trust. Outbound then lands warmer because the prospect has already seen how you think.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="calculator" aria-labelledby="calc-h">
+    <div class="section-head">
+      <h2 id="calc-h">7-figure agent math calculator</h2>
+      <p>Change any assumption. Results update as you type. Every default below is an editable model assumption, not promised Commas compensation.</p>
+    </div>
+    <div class="calc">
+      <form class="card" id="calc-form" onsubmit="return false">
+        <div class="form-grid">
+          <div class="field">
+            <label for="c-new">New accounts closed per month</label>
+            <input type="number" id="c-new" min="0" step="0.5" value="4">
+            <span class="hint">Assumption. Accounts that start processing.</span>
+          </div>
+          <div class="field">
+            <label for="c-vol">Avg monthly volume per account ($)</label>
+            <input type="number" id="c-vol" min="0" step="1000" value="50000">
+            <span class="hint">Assumption. Processing volume, not revenue.</span>
+          </div>
+          <div class="field">
+            <label for="c-start">Accounts already in your book</label>
+            <input type="number" id="c-start" min="0" step="1" value="0">
+            <span class="hint">Assumption. Active accounts today.</span>
+          </div>
+          <div class="field">
+            <label for="c-churn">Monthly account churn (%)</label>
+            <input type="number" id="c-churn" min="0" max="100" step="0.5" value="3">
+            <span class="hint">Assumption. Share of accounts lost each month.</span>
+          </div>
+          <div class="field">
+            <label for="c-mode">How you earn</label>
+            <select id="c-mode">
+              <option value="bps">Basis points on volume</option>
+              <option value="pct">Percent of processing revenue</option>
+            </select>
+            <span class="hint">Pick the model closest to your agreement.</span>
+          </div>
+          <div class="field" id="f-bps">
+            <label for="c-bps">Effective agent rate (bps on volume)</label>
+            <input type="number" id="c-bps" min="0" step="1" value="10">
+            <span class="hint">Assumption. 10 bps = 0.10% of volume.</span>
+          </div>
+          <div class="field" id="f-take" hidden>
+            <label for="c-take">Processor revenue take rate (%)</label>
+            <input type="number" id="c-take" min="0" step="0.1" value="3">
+            <span class="hint">Assumption. Revenue as a percent of volume.</span>
+          </div>
+          <div class="field" id="f-comm" hidden>
+            <label for="c-comm">Your commission (% of that revenue)</label>
+            <input type="number" id="c-comm" min="0" max="100" step="1" value="20">
+            <span class="hint">Assumption. Enter your own rate.</span>
+          </div>
+          <div class="field">
+            <label for="c-lift">BNPL / financing lift (%)</label>
+            <input type="number" id="c-lift" min="0" step="1" value="10">
+            <span class="hint">Assumption. Extra volume from financing on existing accounts.</span>
+          </div>
+          <div class="field">
+            <label for="c-months">Time horizon (months)</label>
+            <input type="number" id="c-months" min="1" max="120" step="1" value="36">
+            <span class="hint">How far ahead to project.</span>
+          </div>
+        </div>
+        <p class="small" style="margin:16px 0 0"><button type="button" class="linklike" id="c-reset">Reset to default assumptions</button></p>
+      </form>
+
+      <div>
+        <div class="kpis" aria-live="polite">
+          <div class="kpi primary"><div class="label">Annualized income at horizon</div><div class="value" id="o-annual">–</div></div>
+          <div class="kpi"><div class="label">Monthly income at horizon</div><div class="value" id="o-monthly">–</div></div>
+          <div class="kpi"><div class="label">Monthly book volume at horizon</div><div class="value" id="o-volume">–</div></div>
+          <div class="kpi"><div class="label">Active accounts at horizon</div><div class="value" id="o-accounts">–</div></div>
+        </div>
+        <div class="card">
+          <h3 id="o-path-h">Path to $1M a year</h3>
+          <p id="o-path" style="color:var(--ink)"></p>
+          <p class="small" id="o-earned"></p>
+          <svg class="chart" id="chart" viewBox="0 0 560 240" role="img" aria-label="Projected annualized income by month"></svg>
+          <p class="small muted" style="margin:6px 0 0">Annualized income (monthly income × 12) by month. The dashed line marks $1M a year.</p>
+        </div>
+      </div>
+    </div>
+
+    <details style="margin-top:20px">
+      <summary style="cursor:pointer;font-weight:600">How the model works</summary>
+      <div class="prose" style="margin-top:10px">
+        <ul class="clean">
+          <li>Each month, active accounts = last month's active accounts × (1 − churn) + new accounts closed.</li>
+          <li>Book volume = active accounts × average monthly volume × (1 + financing lift).</li>
+          <li>Basis-points mode: monthly income = book volume × bps ÷ 10,000.</li>
+          <li>Revenue-share mode: monthly income = book volume × take rate × commission %.</li>
+          <li>The path to $1M is the first month where monthly income × 12 reaches $1,000,000, searched up to 20 years.</li>
+        </ul>
+        <p>The model assumes steady closes, steady volume per account, and steady churn. Real books are lumpier. It ignores ramp time on new accounts, partial migrations, and any caps or changes in a comp plan.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" aria-labelledby="road-h">
+    <div class="section-head">
+      <h2 id="road-h">90-day execution roadmap</h2>
+      <p>Three months to build the habits and channels that make a book compound.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">
+        <span class="num">Days 1–30 · Foundation</span>
+        <h3>Know the product cold</h3>
+        <ul class="clean">
+          <li>Finish the first four weeks of the glossary path.</li>
+          <li>Write your own one-sentence explanation of each of the four leaks.</li>
+          <li>List every current account, its volume, and whether it's fully migrated.</li>
+          <li>Set your real numbers in the calculator: closes, volume, churn, and your actual rate.</li>
+          <li>Pick the three deals closest to a first payment every morning.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="num">Days 31–60 · Channels</span>
+        <h3>Build referral and content engines</h3>
+        <ul class="clean">
+          <li>Map 10 referral partners, brokers, or community owners, and book calls with them.</li>
+          <li>Publish two or three educational payments posts a week on X.</li>
+          <li>Send Loom walkthroughs built on the prospect's own offer.</li>
+          <li>Ask every activated account for one referral.</li>
+          <li>Attend one event or mastermind and log every contact.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="num">Days 61–90 · Compounding</span>
+        <h3>Grow volume per account</h3>
+        <ul class="clean">
+          <li>Review accounts for remaining volume on other processors and plan the next offer to move.</li>
+          <li>Run the financing qualifier and impact calculator on eligible high-ticket accounts.</li>
+          <li>Target whale accounts with a named volume plan.</li>
+          <li>Compare actual closes, volume, and churn against your model, and update it.</li>
+          <li>Set the next 90-day target from the gap to $1M a year.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-wrap">
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="payments-education.html">Payments 101</a>
+      <a href="economy.html">Commas &amp; Economy</a>
+      <a href="level-up.html">Level Up</a>
+      <a href="million-dollar-agent.html">Million-Dollar Agent</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+    <p>General education, not tax, legal, or financial advice. Fees, timing, and program terms change and must be confirmed for each account.</p>
+    <p>Nothing on this site is an approval, a rate quote, a payout date, or a promise about a dispute outcome.</p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  var ids = ['c-new','c-vol','c-start','c-churn','c-mode','c-bps','c-take','c-comm','c-lift','c-months'];
+  var defaults = {};
+  ids.forEach(function (id) { defaults[id] = document.getElementById(id).value; });
+  var saved = CommasStore.get('commas-agent-calc-v1', null);
+  if (saved) ids.forEach(function (id) { if (saved[id] !== undefined) document.getElementById(id).value = saved[id]; });
+
+  function num(id, min, max) {
+    var v = parseFloat(document.getElementById(id).value);
+    if (!isFinite(v)) v = 0;
+    if (min !== undefined) v = Math.max(min, v);
+    if (max !== undefined) v = Math.min(max, v);
+    return v;
+  }
+  var usd = function (n) { return n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }); };
+  var compact = function (n) {
+    if (n >= 1e6) return '$' + (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + 'M';
+    if (n >= 1e3) return '$' + Math.round(n / 1e3) + 'K';
+    return '$' + Math.round(n);
+  };
+
+  function rate() {
+    var mode = document.getElementById('c-mode').value;
+    if (mode === 'pct') return (num('c-take', 0) / 100) * (num('c-comm', 0, 100) / 100);
+    return num('c-bps', 0) / 10000;
+  }
+
+  function simulate(months) {
+    var a = num('c-start', 0), add = num('c-new', 0), churn = num('c-churn', 0, 100) / 100;
+    var vol = num('c-vol', 0) * (1 + num('c-lift', 0) / 100), r = rate();
+    var out = [];
+    for (var m = 1; m <= months; m++) {
+      a = a * (1 - churn) + add;
+      var v = a * vol;
+      out.push({ m: m, accounts: a, volume: v, income: v * r });
+    }
+    return out;
+  }
+
+  function draw(series, horizon) {
+    var svg = document.getElementById('chart');
+    var W = 560, H = 240, L = 52, R = 12, T = 12, B = 30;
+    var vals = series.map(function (s) { return s.income * 12; });
+    var max = Math.max(1000000 * 1.1, Math.max.apply(null, vals.concat([0])) * 1.1);
+    var n = series.length;
+    var x = function (i) { return L + (n <= 1 ? 0 : (i / (n - 1)) * (W - L - R)); };
+    var y = function (v) { return T + (1 - v / max) * (H - T - B); };
+    var pts = vals.map(function (v, i) { return x(i).toFixed(1) + ',' + y(v).toFixed(1); });
+    var s = '';
+    [0, 0.5, 1].forEach(function (f) {
+      var yy = y(max * f).toFixed(1);
+      s += '<line class="axis" x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '"></line>';
+      s += '<text x="' + (L - 6) + '" y="' + (parseFloat(yy) + 4) + '" text-anchor="end">' + compact(max * f) + '</text>';
+    });
+    var ty = y(1000000).toFixed(1);
+    s += '<line class="target" x1="' + L + '" x2="' + (W - R) + '" y1="' + ty + '" y2="' + ty + '"></line>';
+    s += '<text x="' + (W - R) + '" y="' + (parseFloat(ty) - 5) + '" text-anchor="end">$1M / year</text>';
+    if (pts.length) {
+      s += '<polygon class="area" points="' + L + ',' + y(0).toFixed(1) + ' ' + pts.join(' ') + ' ' + x(n - 1).toFixed(1) + ',' + y(0).toFixed(1) + '"></polygon>';
+      s += '<polyline class="line" points="' + pts.join(' ') + '"></polyline>';
+    }
+    var hit = -1;
+    for (var i = 0; i < vals.length; i++) { if (vals[i] >= 1000000) { hit = i; break; } }
+    if (hit >= 0) s += '<circle class="marker" cx="' + x(hit).toFixed(1) + '" cy="' + y(vals[hit]).toFixed(1) + '" r="4"></circle>';
+    s += '<text x="' + L + '" y="' + (H - 8) + '">Month 1</text>';
+    s += '<text x="' + (W - R) + '" y="' + (H - 8) + '" text-anchor="end">Month ' + n + '</text>';
+    svg.innerHTML = s;
+  }
+
+  function update() {
+    var mode = document.getElementById('c-mode').value;
+    document.getElementById('f-bps').hidden = mode !== 'bps';
+    document.getElementById('f-take').hidden = mode !== 'pct';
+    document.getElementById('f-comm').hidden = mode !== 'pct';
+    var months = Math.round(num('c-months', 1, 120)) || 1;
+    var series = simulate(months);
+    var end = series[series.length - 1];
+    document.getElementById('o-annual').textContent = usd(end.income * 12);
+    document.getElementById('o-monthly').textContent = usd(end.income);
+    document.getElementById('o-volume').textContent = usd(end.volume);
+    document.getElementById('o-accounts').textContent = end.accounts.toFixed(1);
+
+    var long = simulate(240);
+    var hitMonth = null;
+    for (var i = 0; i < long.length; i++) { if (long[i].income * 12 >= 1000000) { hitMonth = long[i]; break; } }
+    var path = document.getElementById('o-path');
+    if (hitMonth) {
+      var yrs = (hitMonth.m / 12);
+      path.textContent = 'At these assumptions, annualized income reaches $1M in month ' + hitMonth.m + ' (' + (yrs >= 1 ? yrs.toFixed(1) + ' years' : hitMonth.m + ' months') + '), with about ' + hitMonth.accounts.toFixed(0) + ' active accounts and ' + usd(hitMonth.volume) + ' in monthly book volume.';
+      if (hitMonth.m > months) path.textContent += ' That is beyond your ' + months + '-month horizon.';
+    } else {
+      var churn = num('c-churn', 0, 100) / 100, add = num('c-new', 0);
+      var steady = churn > 0 ? add / churn : Infinity;
+      var msg = 'At these assumptions, annualized income does not reach $1M within 20 years.';
+      if (isFinite(steady) && add > 0) {
+        var steadyIncome = steady * num('c-vol', 0) * (1 + num('c-lift', 0) / 100) * rate() * 12;
+        msg += ' With ' + (churn * 100) + '% monthly churn, the book levels off near ' + steady.toFixed(0) + ' accounts, about ' + usd(steadyIncome) + ' a year.';
+      }
+      var perAcct = num('c-vol', 0) * (1 + num('c-lift', 0) / 100) * rate() * 12;
+      if (perAcct > 0) msg += ' You would need about ' + Math.ceil(1000000 / perAcct) + ' active accounts at this volume and rate.';
+      path.textContent = msg;
+    }
+    var earned = series.reduce(function (t, s) { return t + s.income; }, 0);
+    document.getElementById('o-earned').textContent = 'Total income earned over the ' + months + '-month horizon: ' + usd(earned) + '.';
+    draw(series, months);
+
+    var state = {};
+    ids.forEach(function (id) { state[id] = document.getElementById(id).value; });
+    CommasStore.set('commas-agent-calc-v1', state);
+  }
+  ids.forEach(function (id) {
+    document.getElementById(id).addEventListener('input', update);
+    document.getElementById(id).addEventListener('change', update);
+  });
+  document.getElementById('c-reset').addEventListener('click', function () {
+    ids.forEach(function (id) { document.getElementById(id).value = defaults[id]; });
+    CommasStore.remove('commas-agent-calc-v1');
+    update();
+  });
+  update();
+})();
+</script>
+</body>
+</html>

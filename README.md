@@ -1,20 +1,16 @@
-# Commas Sales Tools
+# Commas Payments education site
 
-Public static site for shareable AE sales tools.
+Open static site.
 
-- `bnpl-application-console.html` is open.
-- `ae-second-brain.html`, `bnpl-impact-calculator.html`, and `commas-ae-call-monitor.html` are encrypted with staticrypt. They prompt for a password.
-- Archived second-brain v1 and v2 are not published.
+- `index.html`: home, four pillars and tool links
+- `payments-education.html`: 50-term glossary with search and category filters, 10-week path (localStorage), operator notes
+- `economy.html`: how money moves, the four silent leaks, where Commas fits
+- `level-up.html`: AE playbook and daily/weekly scorecard (localStorage)
+- `million-dollar-agent.html`: compounding book math, four levers, 7-figure calculator, 90-day roadmap
+- `tools.html`: links to the four interactive tools
+- `ae-second-brain.html` (v3), `bnpl-impact-calculator.html`, `bnpl-application-console.html`, `commas-ae-call-monitor.html`: unencrypted originals
+- `assets/`: shared stylesheet and script
 
-The password is not stored in this repository.
+Glossary content comes from `grokbot-site/glossary.json` in the private bundle and is embedded unchanged in `payments-education.html`.
 
-## Update the site
-
-1. Edit the source HTML privately (do not commit unencrypted internal tools here).
-2. Re-encrypt the protected pages with staticrypt, using the existing sales-tools password, and replace the encrypted files in this repo.
-3. Keep the application console as plain HTML if it should stay public.
-4. Commit and push to `main`. GitHub Pages deploys automatically.
-
-## Local
-
-Open `index.html` in a browser.
+Pushing to `main` deploys to https://commas-sales-tools.onrender.com/.

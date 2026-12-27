@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payments 101: glossary, 10-week path, operator notes</title>
+<meta name="description" content="50 payments terms in plain English, a 10-week learning path, and operator notes on fees, disputes, failed payments, BNPL, reserves, and switching.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="index.html">Commas <span>Payments</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="payments-education.html" aria-current="page">Payments 101</a>
+      <a href="economy.html">Commas &amp; Economy</a>
+      <a href="level-up.html">Level Up</a>
+      <a href="million-dollar-agent.html">Million-Dollar Agent</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="page-head">
+    <p class="kicker">Payments 101</p>
+    <h1>The 50 money terms that decide what you keep.</h1>
+    <p class="lead">Plain-English definitions for online sellers, coaches, creators, agencies, and SaaS teams, each with a note on how it works on Commas. Work through five a week, or read the operator notes.</p>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Payments 101 sections">
+    <button role="tab" id="tab-glossary" aria-controls="panel-glossary" aria-selected="true" type="button">Glossary</button>
+    <button role="tab" id="tab-path" aria-controls="panel-path" aria-selected="false" tabindex="-1" type="button">10-week path</button>
+    <button role="tab" id="tab-notes" aria-controls="panel-notes" aria-selected="false" tabindex="-1" type="button">Operator notes</button>
+  </div>
+
+  <section role="tabpanel" id="panel-glossary" aria-labelledby="tab-glossary" tabindex="0">
+    <div class="controls">
+      <div>
+        <label class="search-label" for="q">Search terms</label>
+        <input type="search" id="q" placeholder="Try “reserve”, “decline”, or “payout”" autocomplete="off">
+      </div>
+      <div class="pills" id="pills" role="group" aria-label="Filter by category"></div>
+    </div>
+    <p class="result-count" id="count" aria-live="polite"></p>
+    <div class="terms" id="terms"></div>
+    <div class="callout small">
+      <p><strong>How to read the tags.</strong> “Standard definition” is general industry meaning. “Confirm for your account” means the Commas detail comes from internal notes or call notes and should be checked against the current program and the account. “Checked against current rules” means the term was checked against published rules, and should be re-checked before it's quoted.</p>
+    </div>
+  </section>
+
+  <section role="tabpanel" id="panel-path" aria-labelledby="tab-path" tabindex="0" hidden>
+    <div class="section-head">
+      <h2>Ten weeks, five terms each</h2>
+      <p>Tick a term when you can explain it to a seller in one or two sentences. Your progress is saved in this browser only. No account needed.</p>
+    </div>
+    <div class="progress">
+      <div class="progress-meta"><span id="prog-label">0 of 50 terms learned</span><span id="prog-pct">0%</span></div>
+      <div class="bar" role="progressbar" aria-label="Terms learned" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0" id="prog-bar"><div id="prog-fill"></div></div>
+      <p class="small" style="margin-top:10px"><button type="button" class="linklike" id="reset-path">Reset progress</button></p>
+    </div>
+    <div class="weeks" id="weeks"></div>
+  </section>
+
+  <section role="tabpanel" id="panel-notes" aria-labelledby="tab-notes" tabindex="0" hidden>
+    <div class="section-head">
+      <h2>Operator notes</h2>
+      <p>How operators think about payments: teach it the way an owner would explain it, follow the leaks, and check the real statement before comparing anything. Adapted from payments education posts studied on X, rewritten for Commas.</p>
+    </div>
+
+    <div class="note-group">
+      <h3>Fees</h3>
+      <div class="bits">
+        <div class="bit"><strong>The contract rate isn't always the statement rate.</strong><p>Interchange, network fees, and processor markup can sit on different lines. Ask any processor, including us, for the full cost-to-price breakdown before you compare.</p></div>
+        <div class="bit"><strong>The rate is usually the smallest lever.</strong><p>Failed renewals, disputes, and funds sitting in a reserve often move a bigger number than shaving a fraction off processing. Pull last month's payout report before renegotiating anything.</p></div>
+        <div class="bit"><strong>Flat rate vs interchange-plus.</strong><p>Flat rate is one percentage plus a small fixed amount, the same for every card. Interchange-plus passes the card cost through and adds a markup you can see. Compare your actual number on a real statement, not the headline.</p></div>
+        <div class="bit"><strong>Add up the whole fee stack.</strong><p>Card processing, any platform cut on top, dispute fees, payout or instant-deposit fees, currency and cross-border extras, and software that only exists to connect checkout to access. That's what it costs to get paid on sales already made.</p></div>
+        <div class="bit"><strong>A platform fee on top of card fees is still a fee.</strong><p>If checkout lives in one tool, the course in another, and community access in a third, that's three bills to complete one sale.</p></div>
+        <div class="bit"><strong>International cards cost more.</strong><p>Currency conversion and cross-border sales often carry extra cost. Price with that in mind, or turn on local payment methods where you already sell. Check the rate sheet. Don't guess.</p></div>
+        <div class="bit"><strong>If you can't explain your rate in one sentence, it's a surprise.</strong><p>Jack Dorsey wrote in Square's 2015 IPO letter that sellers “couldn't decipher the rates we were paying,” which is why they moved to one flat rate. Many online businesses still can't name their real rate.</p></div>
+      </div>
+    </div>
+
+    <div class="note-group">
+      <h3>Disputes</h3>
+      <div class="bits">
+        <div class="bit"><strong>Unrecognized charges cause avoidable disputes.</strong><p>Set the statement descriptor to the name buyers actually know. Buy your own offer and read the bank statement. If you have to squint, they will too.</p></div>
+        <div class="bit"><strong>“Friendly fraud” can hide a billing-name problem.</strong><p>A buyer who disputes a charge they don't recognize may simply not know the legal entity on the statement. Fix the name before blaming the buyer.</p></div>
+        <div class="bit"><strong>An early refund is almost always cheaper than a chargeback.</strong><p>A dispute usually comes with a fee whether you win or lose, and it counts toward your ratio. Refund requests shouldn't sit overnight.</p></div>
+        <div class="bit"><strong>Keep pre-dispute alerts on.</strong><p>They let you refund before a chargeback is filed. An early refund usually costs less than fighting and doesn't land the same way on your ratio.</p></div>
+        <div class="bit"><strong>Build billing help pages.</strong><p>Pages for “charged twice,” “charged after I cancelled,” and “I don't recognize this,” titled the way a confused buyer would search, with an example of the statement line.</p></div>
+        <div class="bit"><strong>Each reason code needs different evidence.</strong><p>“Product not received” is not the same package as “unauthorized.” Save the agreement, delivery proof, and message history per sale. On Commas, we build the representment package. You still have to have the proof.</p></div>
+        <div class="bit"><strong>Make cancelling easy.</strong><p>If cancelling takes more than a couple of clicks, you pay for it in disputes. Make the way out as clear as the way in.</p></div>
+        <div class="bit"><strong>No one can promise a dispute outcome.</strong><p>What you control: a clear refund window, a fast refund path, alerts on, and a complete evidence file. The issuer still decides.</p></div>
+        <div class="bit"><strong>A partial refund can settle a complaint.</strong><p>You don't always have to return the whole amount to keep the relationship, and the ratio, intact.</p></div>
+      </div>
+    </div>
+
+    <div class="note-group">
+      <h3>Failed payments</h3>
+      <div class="bits">
+        <div class="bit"><strong>A failed card is not a cancellation.</strong><p>Soft declines like insufficient funds can succeed later. Hard declines like a closed card will not. Read the decline code before you retry.</p></div>
+        <div class="bit"><strong>Involuntary churn is lost members, not lost customers.</strong><p>Smart retries, card updater, and a same-day “update your card” email are how you win most of it back. Track failed payments separately from real cancels.</p></div>
+        <div class="bit"><strong>On payment plans, the leak hides after month one.</strong><p>Email the day the card fails with an update link, retry soft declines automatically, follow up once or twice over the next week, and don't cancel a happy buyer because a card expired.</p></div>
+        <div class="bit"><strong>The first minutes after payment matter.</strong><p>Access should land without a manual step. A buyer waiting on an invite is the one who starts looking for the charge on their statement.</p></div>
+        <div class="bit"><strong>Card updater keeps happy members paying.</strong><p>It refreshes a number or expiry when the bank reissues a card. Without it, a happy member can silently fail at renewal. Confirm it's on for your account.</p></div>
+        <div class="bit"><strong>Count the failed payments before building a new offer.</strong><p>Pull 90 days of failed payments and count how many buyers came back. That's demand you already paid to acquire.</p></div>
+        <div class="bit"><strong>Dunning should sound like help.</strong><p>The emails that work read like a help message, not a collections letter. A failed card still wants to be a member. A cancellation chose to leave. Don't send them the same note.</p></div>
+      </div>
+    </div>
+
+    <div class="note-group">
+      <h3>BNPL and buyer financing</h3>
+      <div class="bits">
+        <div class="bit"><strong>Pay-in-full only sells to people with the cash today.</strong><p>Put a payment plan next to pay-in-full, and buyer financing for people who qualify. Never promise approval or an amount. The lender decides each application.</p></div>
+        <div class="bit"><strong>Payment plans and buyer financing are different.</strong><p>A payment plan pays the seller as each installment clears. With buyer financing, a lender pays the seller, minus its fee, and the buyer repays the lender. Know which one you're offering.</p></div>
+        <div class="bit"><strong>Keep financing out of the close until it's eligible.</strong><p>Offering to split payments before the product, volume, and account can support it creates a promise you can't keep.</p></div>
+        <div class="bit"><strong>Write the product page for a stranger.</strong><p>“12 weekly calls, recordings, message access for 90 days” tells a buyer, a reviewer, and a dispute analyst what was delivered. “Change your life” doesn't.</p></div>
+        <div class="bit"><strong>A strong closer can't fix a pay-in-full-only checkout.</strong><p>If buyers say yes and the checkout only takes the full price, yeses drop at the last step. The fix is a plan and, where it fits, a financing option next to the full price.</p></div>
+      </div>
+    </div>
+
+    <div class="note-group">
+      <h3>Reserves and holds</h3>
+      <div class="bits">
+        <div class="bit"><strong>A rolling reserve is a share held, then released.</strong><p>A share of each sale is held for a set number of days, then released. It protects the processor if refunds or disputes come later. Ask what share, why, and the release date.</p></div>
+        <div class="bit"><strong>Reserves are risk-based.</strong><p>No honest processor says it never holds funds. What you want is visibility: the amount, the reason, and when it comes off, in the dashboard. On Commas, reserves are risk-based.</p></div>
+        <div class="bit"><strong>Answer a review with exactly what was asked.</strong><p>An account review can pause payouts or ask for documents. Complete documents move a review faster than a long explanation.</p></div>
+        <div class="bit"><strong>One processor balance is concentration risk.</strong><p>If all revenue sits in one balance, a review on a Friday is a cash-flow event. Export your customers monthly, and know how you'd take the next sale if payouts paused.</p></div>
+      </div>
+    </div>
+
+    <div class="note-group">
+      <h3>Switching</h3>
+      <div class="bits">
+        <div class="bit"><strong>Migrate beside the old setup, not instead of it.</strong><p>Stand the new checkout up next to the old one, take real sales on one offer first, keep the old account open for refunds and mid-plan installments, then cut over.</p></div>
+        <div class="bit"><strong>Signs a business has outgrown its setup.</strong><p>Checkout on one site and content on another, access added by hand, failed payments nobody chases, ex-members still in the community, no idea of the real cost per sale, and a bill for every tool holding it together.</p></div>
+        <div class="bit"><strong>Know which tool owns each charge.</strong><p>Some subscriptions keep billing on the old processor after the checkout page changes. Close the wrong account early and a payment plan can stop mid-schedule.</p></div>
+        <div class="bit"><strong>Own your customer list.</strong><p>If the account that takes payments holds the only copy of who paid you, you don't fully own the business. On Commas, you can export your customers at any time.</p></div>
+        <div class="bit"><strong>Switching doesn't have to be a science project.</strong><p>One offer, a test purchase as a real buyer, someone on 1:1 support through the handoff, then the rest follows. Compare all-in cost on a real statement.</p></div>
+        <div class="bit"><strong>A second tested way to get paid is insurance.</strong><p>Checkout is the one part of the business that can switch off while you're doing everything else right.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="glossary-data">{"title":"Money terms for online businesses","count":50,"terms":[{"id":"01","category":"Fees","term":"Processing fee","definition":"The fee for moving a card payment from your buyer to your bank. It's usually a percentage of the sale plus a small fixed amount per transaction.","commas_note":"On Commas, your rate is on your pricing sheet. We show every fee on the transaction, so nothing is hidden.","status":"confirm"},{"id":"02","category":"Fees","term":"Interchange","definition":"The base fee the card issuer charges on every card sale. It changes with card type, region, and how the card was used.","commas_note":"On our flat-rate card pricing, interchange is built into one fixed rate, so you don't see it as a separate line. Confirm this for your account.","status":"confirm"},{"id":"03","category":"Fees","term":"Card network fees","definition":"Fees that Visa, Mastercard, Amex, and others charge for running payments over their networks. Processors either pass these through or fold them into a rate.","commas_note":"Included in the Commas flat rate for your account. Check your pricing sheet to be sure.","status":"confirm"},{"id":"04","category":"Fees","term":"Processor markup","definition":"The extra a processor adds on top of what it pays its partners. It's the difference between their cost and your price.","commas_note":"Ask any processor, including us, to show you the full cost-to-price breakdown. Know your number before you compare.","status":"ok"},{"id":"05","category":"Pricing","term":"Flat rate pricing","definition":"One percentage plus a fixed amount per sale, the same no matter which card the buyer uses.","commas_note":"This is how Commas prices card payments on the self-serve path, according to our sales notes. Confirm the exact rate for your account.","status":"confirm"},{"id":"06","category":"Pricing","term":"Interchange-plus pricing","definition":"Interchange and network fees are passed through at cost, plus a fixed markup from the processor. Your statement shows the cost and the markup separately.","commas_note":"Commas uses flat-rate pricing on the self-serve path. Put your last statement next to our rate to see which is cheaper for you.","status":"confirm"},{"id":"07","category":"Payments","term":"Authorization","definition":"The bank's check that a card is valid and has the funds. It places a hold on the money, but doesn't move it yet.","commas_note":"Authorization happens at checkout. When a payment is declined here, that's the moment our retry and decline logic works.","status":"ok"},{"id":"08","category":"Payments","term":"Capture","definition":"The step that confirms the charge and tells the bank to move the money. Some sales are captured right away, others later.","commas_note":"A captured sale is what moves into your Commas wallet as pending.","status":"ok"},{"id":"09","category":"Payments","term":"Settlement","definition":"When the money moves from the card network to the processor. This is the point the sale is final on the processor's side.","commas_note":"Settled sales land in your wallet as pending, then move to available.","status":"ok"},{"id":"10","category":"Payouts","term":"Payout","definition":"Money leaving your processor balance for your bank account.","commas_note":"Set up your Dots payout account before you try to withdraw. Without it, withdrawals can't go out.","status":"confirm"},{"id":"11","category":"Payouts","term":"Payout schedule","definition":"How often and when payouts go to your bank. Newer accounts often wait longer than established ones.","commas_note":"Commas timing depends on account standing. Our sales notes say three business days in the first month, then two. Confirm for your account.","status":"confirm"},{"id":"12","category":"Risk","term":"Rolling reserve","definition":"A share of each sale held back for a set number of days, then released. It protects the processor if refunds or disputes come later.","commas_note":"Reserves on Commas are risk-based. Your dashboard shows the amount, the reason, and the release date. We don't say we never hold funds.","status":"ok"},{"id":"13","category":"Risk","term":"Fixed reserve","definition":"A set dollar amount held back from payouts, no matter how many sales you make.","commas_note":"Commas uses fixed reserves only when risk calls for it. You'll see the amount and when it comes off in your dashboard.","status":"ok"},{"id":"14","category":"Risk","term":"Account review","definition":"A check of your account by the risk team. A review can pause payouts or ask for documents.","commas_note":"Respond to a review with the exact item requested. Complete documents move reviews faster.","status":"ok"},{"id":"15","category":"Risk","term":"KYC","definition":"Know Your Customer. The identity check that confirms who the business owner is and that the business is real.","commas_note":"On Commas, the legal owner completes ID and a live selfie through Persona. Business documents must match your LLC exactly.","status":"ok"},{"id":"16","category":"Risk","term":"Merchant of record","definition":"The legal entity responsible for the sale. It handles taxes, refunds, and chargebacks on the transaction.","commas_note":"On Commas enterprise accounts, Commas is the merchant of record. Check your agreement for your account.","status":"confirm"},{"id":"17","category":"Payments","term":"Statement descriptor","definition":"The business name that shows on your buyer's card statement.","commas_note":"Set it to a name your buyers recognize. Unrecognized charges are one of the top causes of avoidable disputes.","status":"ok"},{"id":"18","category":"Disputes","term":"Chargeback","definition":"The card issuer reverses a payment and takes the money back from you, pending the outcome of a dispute.","commas_note":"Commas fights disputes with your agreement and delivery proof. A refund before a chargeback is filed is always cheaper.","status":"ok"},{"id":"19","category":"Disputes","term":"Dispute fee","definition":"A fee charged when a chargeback is filed, usually whether you win or lose.","commas_note":"Check your rate sheet for the dispute fee on your account. Refunds you issue early can avoid it.","status":"confirm"},{"id":"20","category":"Disputes","term":"Reason code","definition":"The code the card network uses to say why a dispute was filed, such as 'product not received' or 'unauthorized'.","commas_note":"Each reason code needs different evidence. Our dispute team builds the response for the specific code.","status":"ok"},{"id":"21","category":"Disputes","term":"Representment","definition":"Your formal response to a chargeback, with evidence that the sale was valid.","commas_note":"On Commas we build the representment package. You supply the agreement, delivery proof, and communication records.","status":"ok"},{"id":"22","category":"Disputes","term":"Friendly fraud","definition":"A real buyer disputes a charge they made, often because they don't recognize it or forgot.","commas_note":"Clear statement descriptors, a visible receipt, and an easy refund path prevent most friendly fraud.","status":"ok"},{"id":"23","category":"Disputes","term":"Dispute ratio","definition":"Your disputes and fraud reports divided by your total sales over a period. Card networks use it to decide who gets monitored.","commas_note":"Visa's VAMP program, as published in 2026, uses a 1.5% excessive threshold for merchants with at least 1,500 events a month. Some acquirers set lower limits, and an older playbook says 0.9%. Confirm your acquirer's number.","status":"research"},{"id":"24","category":"Disputes","term":"Pre-dispute alerts","definition":"Early warnings sent before a chargeback is filed, so you can refund the buyer first and stop the dispute.","commas_note":"Keep pre-dispute alerts on. An early refund usually costs less than a chargeback and doesn't count toward the same ratio.","status":"ok"},{"id":"25","category":"Refunds","term":"Refund window","definition":"The time after purchase in which a buyer can ask for a refund.","commas_note":"Write your window into your refund policy and checkout terms. Clear terms make refund disputes easier to win.","status":"ok"},{"id":"26","category":"Refunds","term":"Partial refund","definition":"Returning part of a payment instead of the whole amount.","commas_note":"Partial refunds often settle a dispute before it becomes a chargeback.","status":"ok"},{"id":"27","category":"Fraud","term":"3D Secure","definition":"An extra verification step, such as a bank code or app approval, for online card payments.","commas_note":"Verified payments shift fraud liability toward the card issuer. It can add friction at checkout, so track conversion after you turn it on.","status":"ok"},{"id":"28","category":"Fraud","term":"AVS check","definition":"Address Verification Service. It compares the billing address the buyer types with the address on the card.","commas_note":"A mismatch raises the risk score. Use AVS inside your fraud rules rather than as a hard block on its own.","status":"ok"},{"id":"29","category":"Fraud","term":"CVV check","definition":"The security code on the back of the card. It proves the buyer has the physical card.","commas_note":"A missing or wrong CVV is a common decline reason. Keep the field required at checkout.","status":"ok"},{"id":"30","category":"Fraud","term":"Fraud rules","definition":"Your own rules that block, flag, or allow a payment based on signals like country, amount, or velocity.","commas_note":"Set rules in the dashboard. Start loose, then tighten them with real data from your own transactions.","status":"ok"},{"id":"31","category":"Payments","term":"Decline codes","definition":"Codes that explain why a card payment was refused.","commas_note":"Read the code before you retry. 'Insufficient funds' and 'do not honor' need different responses.","status":"ok"},{"id":"32","category":"Payments","term":"Soft decline","definition":"A temporary refusal, such as insufficient funds or a timeout, that can succeed later.","commas_note":"Smart retries handle soft declines automatically, at times more likely to succeed.","status":"ok"},{"id":"33","category":"Payments","term":"Hard decline","definition":"A permanent refusal, such as a stolen or closed card. Retrying won't help.","commas_note":"Don't retry hard declines. Ask the buyer for a different payment method.","status":"ok"},{"id":"34","category":"Payments","term":"Payment retries","definition":"Trying a failed payment again, usually at a different time, before giving up.","commas_note":"Commas retries failed renewals over several days before a subscription is cancelled. Confirm your retry schedule.","status":"confirm"},{"id":"35","category":"Subscriptions","term":"Card updater","definition":"An automatic refresh of a card's number or expiry date when the bank reissues it.","commas_note":"Card updater keeps subscriptions running after a card is replaced. Confirm availability on your plan.","status":"confirm"},{"id":"36","category":"Subscriptions","term":"Dunning emails","definition":"Automated messages that ask a customer to fix a failed payment.","commas_note":"Dunning emails go out when a renewal fails. You control the tone, timing, and wording.","status":"ok"},{"id":"37","category":"Subscriptions","term":"Involuntary churn","definition":"Subscribers lost because a payment failed, not because they chose to leave.","commas_note":"Retries, card updater, and dunning together recover most involuntary churn. Track it on your dashboard.","status":"ok"},{"id":"38","category":"Metrics","term":"MRR","definition":"Monthly recurring revenue: the predictable subscription income you expect each month.","commas_note":"Your Commas dashboard shows MRR. Review it weekly, the same way you'd review sales.","status":"ok"},{"id":"39","category":"Pricing","term":"Annual prepay","definition":"A customer pays for a full year up front, usually at a discount.","commas_note":"Set up an annual plan as its own price. The cash arrives once, and churn drops for the year.","status":"ok"},{"id":"40","category":"Pricing","term":"Payment plans","definition":"Splitting a price into scheduled payments over time.","commas_note":"Set the deposit, amount, interval, and number of payments. Preview the dates before you share the link.","status":"ok"},{"id":"41","category":"Financing","term":"BNPL","definition":"Buy now, pay later. A financing provider pays you upfront, and the buyer repays the provider over time, minus a fee.","commas_note":"On Commas, buyers can apply for financing on eligible sales. The lender approves each buyer. We never promise an approval or an amount.","status":"ok"},{"id":"42","category":"Payments","term":"Local payment methods","definition":"Payment options that buyers in a specific country prefer, such as iDEAL in the Netherlands or SEPA debit in Europe.","commas_note":"Turn on local methods by market in your dashboard. Check availability for each country before you promise one.","status":"confirm"},{"id":"43","category":"Currency","term":"Currency conversion","definition":"Changing one currency into another. Providers usually add a markup to the exchange rate.","commas_note":"Check your rate sheet for the exchange markup on cross-currency sales.","status":"confirm"},{"id":"44","category":"Currency","term":"Cross-border fees","definition":"Extra fees for a card issued in a different country than your business.","commas_note":"Check your rate for international cards and price offers with that in mind.","status":"confirm"},{"id":"45","category":"In person","term":"Tap to pay","definition":"Taking contactless cards or phone wallets at a physical location.","commas_note":"Tap to pay works on compatible devices and plans. Check your setup before an event.","status":"confirm"},{"id":"46","category":"Checkout","term":"Payment links","definition":"A shareable web address that takes a buyer straight to checkout for one offer.","commas_note":"Create one link per offer in the dashboard. Send it anywhere: email, DM, a page, or a text.","status":"ok"},{"id":"47","category":"Checkout","term":"Checkout conversion","definition":"The share of people who start checkout and finish paying.","commas_note":"Track it per offer. Fewer fields and clear payment options usually lift it.","status":"ok"},{"id":"48","category":"Checkout","term":"Post-purchase upsells","definition":"An offer shown right after a buyer pays, usually one click to add to the order.","commas_note":"Add a one-click upsell on the thank-you page. It's the easiest way to raise order value without new traffic.","status":"ok"},{"id":"49","category":"Data","term":"Customer export","definition":"Downloading your buyer list and their purchase history as a file.","commas_note":"You can export your customers from Commas at any time. Your customer data is yours.","status":"ok"},{"id":"50","category":"Tax","term":"1099-K","definition":"A tax form a payment platform sends you and the IRS, showing your gross payments for the year.","commas_note":"Card payments are reported on 1099-K. Payments through third-party apps follow the $20,000 and 200-transaction threshold for 2025 and 2026 (IRS, after the 2025 One Big Beautiful Bill Act). This is general information, not tax advice. Check with your tax professional.","status":"research"}]}</script>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-wrap">
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="payments-education.html">Payments 101</a>
+      <a href="economy.html">Commas &amp; Economy</a>
+      <a href="level-up.html">Level Up</a>
+      <a href="million-dollar-agent.html">Million-Dollar Agent</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+    <p>General education, not tax, legal, or financial advice. Fees, timing, and program terms change and must be confirmed for each account.</p>
+    <p>Nothing on this site is an approval, a rate quote, a payout date, or a promise about a dispute outcome.</p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  var data = JSON.parse(document.getElementById('glossary-data').textContent);
+  var terms = data.terms.slice().sort(function (a, b) { return a.id.localeCompare(b.id); });
+  var STATUS = { ok: 'Standard definition', confirm: 'Confirm for your account', research: 'Checked against current rules' };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+
+  // Tabs
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function select(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+    try { history.replaceState(null, '', '#' + tab.id.replace('tab-', '')); } catch (e) {}
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      var n = null;
+      if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+      if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (e.key === 'Home') n = tabs[0];
+      if (e.key === 'End') n = tabs[tabs.length - 1];
+      if (n) { e.preventDefault(); select(n, true); }
+    });
+  });
+  var hash = (location.hash || '').replace('#', '');
+  var initial = document.getElementById('tab-' + hash);
+  if (initial) select(initial);
+
+  // Glossary
+  var q = document.getElementById('q');
+  var pills = document.getElementById('pills');
+  var list = document.getElementById('terms');
+  var count = document.getElementById('count');
+  var cats = [];
+  terms.forEach(function (t) { if (cats.indexOf(t.category) === -1) cats.push(t.category); });
+  var active = 'All';
+  ['All'].concat(cats).forEach(function (c) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'pill'; b.textContent = c;
+    b.setAttribute('aria-pressed', c === 'All' ? 'true' : 'false');
+    b.addEventListener('click', function () {
+      active = c;
+      Array.prototype.forEach.call(pills.children, function (p) { p.setAttribute('aria-pressed', p.textContent === c ? 'true' : 'false'); });
+      render();
+    });
+    pills.appendChild(b);
+  });
+  function render() {
+    var s = q.value.trim().toLowerCase();
+    var shown = terms.filter(function (t) {
+      if (active !== 'All' && t.category !== active) return false;
+      if (!s) return true;
+      return (t.term + ' ' + t.definition + ' ' + t.commas_note).toLowerCase().indexOf(s) !== -1;
+    });
+    list.innerHTML = shown.map(function (t) {
+      return '<article class="term" id="term-' + esc(t.id) + '">' +
+        '<div class="term-top"><div><span class="id">' + esc(t.id) + '</span><h3>' + esc(t.term) + '</h3></div>' +
+        '<span class="tag ' + esc(t.status) + '">' + esc(STATUS[t.status] || t.status) + '</span></div>' +
+        '<div class="cat">' + esc(t.category) + '</div>' +
+        '<p>' + esc(t.definition) + '</p>' +
+        '<p class="note"><strong>On Commas:</strong> ' + esc(t.commas_note) + '</p>' +
+        '</article>';
+    }).join('');
+    if (!shown.length) list.innerHTML = '<p class="empty" style="grid-column:1/-1">No terms match. Try another word, or choose All.</p>';
+    count.textContent = shown.length + ' of ' + terms.length + ' terms' + (active !== 'All' ? ' in ' + active : '');
+  }
+  q.addEventListener('input', render);
+  render();
+
+  // 10-week path
+  var KEY = 'commas-path-v1';
+  var done = CommasStore.get(KEY, {});
+  var weeks = document.getElementById('weeks');
+  var html = '';
+  for (var w = 0; w < 10; w++) {
+    var slice = terms.slice(w * 5, w * 5 + 5);
+    html += '<div class="week"><h3>Week ' + (w + 1) + ' <span class="done" data-week="' + w + '"></span></h3><ul>' +
+      slice.map(function (t) {
+        return '<li><label class="check"><input type="checkbox" data-id="' + esc(t.id) + '"' + (done[t.id] ? ' checked' : '') + '>' +
+          '<span><span class="tid">' + esc(t.id) + '</span><span class="tname">' + esc(t.term) + '</span></span></label></li>';
+      }).join('') + '</ul></div>';
+  }
+  weeks.innerHTML = html;
+  function updateProgress() {
+    var n = terms.filter(function (t) { return done[t.id]; }).length;
+    document.getElementById('prog-label').textContent = n + ' of ' + terms.length + ' terms learned';
+    var pct = Math.round(n / terms.length * 100);
+    document.getElementById('prog-pct').textContent = pct + '%';
+    document.getElementById('prog-fill').style.width = pct + '%';
+    document.getElementById('prog-bar').setAttribute('aria-valuenow', String(n));
+    for (var w = 0; w < 10; w++) {
+      var slice = terms.slice(w * 5, w * 5 + 5);
+      var d = slice.filter(function (t) { return done[t.id]; }).length;
+      var el = weeks.querySelector('[data-week="' + w + '"]');
+      if (el) el.textContent = d + ' of ' + slice.length;
+    }
+  }
+  weeks.addEventListener('change', function (e) {
+    var cb = e.target;
+    if (!cb || !cb.dataset || !cb.dataset.id) return;
+    if (cb.checked) done[cb.dataset.id] = true; else delete done[cb.dataset.id];
+    CommasStore.set(KEY, done);
+    updateProgress();
+  });
+  document.getElementById('reset-path').addEventListener('click', function () {
+    done = {}; CommasStore.remove(KEY);
+    Array.prototype.forEach.call(weeks.querySelectorAll('input'), function (cb) { cb.checked = false; });
+    updateProgress();
+  });
+  updateProgress();
+})();
+</script>
+</body>
+</html>
