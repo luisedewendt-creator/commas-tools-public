@@ -157,6 +157,66 @@
 #impact .muted { color: var(--muted); font-size: 14px; }
 #impact .sub { font-family: "Source Serif 4", Georgia, serif; font-size: 20px; font-weight: 500; margin: 26px 0 8px; }
 #impact .card { margin-bottom: 16px; }
+
+/* === AI for Reps Hub === */
+#ai-for-reps .ai-subnav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+#ai-for-reps .ai-subnav button {
+  font: inherit; font-size: 14px; font-weight: 500; border-radius: 999px; padding: 7px 14px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted); transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+#ai-for-reps .ai-subnav button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+#ai-for-reps .ai-sec { margin-bottom: 34px; }
+#ai-for-reps .ai-sec.hidden { display: none; }
+#ai-for-reps .ai-sec-head { margin: 0 0 14px; }
+#ai-for-reps .ai-sec-head h3 { font-family: "Source Serif 4", Georgia, serif; font-size: 24px; font-weight: 500; color: var(--text); margin: 0 0 4px; }
+#ai-for-reps .ai-sec-head p { margin: 0; color: var(--muted); font-size: 15.5px; max-width: 68ch; }
+#ai-for-reps .stack-grid { display: grid; gap: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 860px) { #ai-for-reps .stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { #ai-for-reps .stack-grid { grid-template-columns: 1fr; } }
+#ai-for-reps .layer-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+#ai-for-reps .layer-num { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; color: var(--accent); font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; }
+#ai-for-reps .layer-card h4 { margin: 0; font-size: 17px; font-weight: 600; }
+#ai-for-reps .layer-card p { margin: 0; font-size: 14.5px; color: var(--muted); }
+#ai-for-reps .layer-tools { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px; }
+#ai-for-reps .ai-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+#ai-for-reps .ai-card h4 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
+#ai-for-reps .ai-card p { margin: 0 0 8px; font-size: 15px; }
+#ai-for-reps .ai-card p:last-child { margin-bottom: 0; }
+#ai-for-reps .routine-list { display: grid; gap: 12px; }
+#ai-for-reps .routine { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+#ai-for-reps .routine-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+#ai-for-reps .routine-top h4 { margin: 0; font-size: 17px; font-weight: 600; }
+#ai-for-reps .routine-when { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12.5px; color: var(--accent); background: var(--accent-soft); padding: 2px 9px; border-radius: 999px; }
+#ai-for-reps .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius); }
+#ai-for-reps .check-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin-top: 16px; }
+#ai-for-reps .check-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+#ai-for-reps .check-head h4 { margin: 0; font-size: 17px; font-weight: 600; }
+#ai-for-reps .check-bar { height: 7px; background: var(--sunken); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+#ai-for-reps .check-bar > span { display: block; height: 100%; background: var(--accent); width: 0%; transition: width 0.2s ease; }
+#ai-for-reps .check-item { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; cursor: pointer; }
+#ai-for-reps .check-item:last-of-type { border-bottom: 0; }
+#ai-for-reps .check-item input { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--accent); flex: none; cursor: pointer; }
+#ai-for-reps .check-item.done span { text-decoration: line-through; color: var(--muted); }
+#ai-for-reps .prompt-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 14px; }
+#ai-for-reps .prompt-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+#ai-for-reps .prompt-head h4 { margin: 0; font-size: 17px; font-weight: 600; }
+#ai-for-reps .prompt-use { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+#ai-for-reps .prompt-pre {
+  white-space: pre-wrap; word-wrap: break-word; font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 13.5px; line-height: 1.55; background: var(--sunken); border: 1px solid var(--line);
+  border-radius: 8px; padding: 14px 16px; margin: 0; color: var(--text); overflow-x: auto;
+}
+#ai-for-reps .x-grid { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) { #ai-for-reps .x-grid { grid-template-columns: 1fr; } }
+#ai-for-reps .x-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+#ai-for-reps .x-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
+#ai-for-reps .x-handle { font-weight: 600; color: var(--text); text-decoration: none; }
+#ai-for-reps .x-handle:hover { color: var(--accent); text-decoration: underline; }
+#ai-for-reps .x-card h4 { margin: 0; font-size: 16.5px; font-weight: 600; }
+#ai-for-reps .x-card p { margin: 0; font-size: 14.5px; color: var(--text); }
+#ai-for-reps .x-takeaway { background: var(--accent-soft); border-radius: 8px; padding: 9px 12px; font-size: 14px; color: var(--text); }
+#ai-for-reps .x-link { font-size: 13.5px; font-weight: 600; color: var(--accent); text-decoration: none; margin-top: auto; }
+#ai-for-reps .x-link:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -178,6 +238,7 @@
       <button role="tab" data-tab="assets" aria-selected="false">Assets</button>
       <button role="tab" data-tab="conflicts" aria-selected="false">Conflicts</button>
       <button role="tab" data-tab="impact" aria-selected="false">Impact</button>
+      <button role="tab" data-tab="ai-for-reps" aria-selected="false">AI for Reps</button>
     </nav>
   </div>
 </header>
@@ -542,6 +603,385 @@
   </div>
 </section>
 
+
+  <!-- ==================== AI FOR REPS ==================== -->
+  <section id="ai-for-reps" class="panel" aria-labelledby="ai-reps-h">
+    <h2 id="ai-reps-h">AI for Sales Reps</h2>
+    <p class="lede">Your operating system for using Grok Bot, CRM connections, call capture, and copy-paste workflows to prep faster, follow up sharper, and keep pipeline clean — tailored for Commas AEs.</p>
+
+    <div class="ai-subnav" role="group" aria-label="AI for Reps sections">
+      <button type="button" data-aisec="all" aria-pressed="true">All sections</button>
+      <button type="button" data-aisec="stack" aria-pressed="false">Stack &amp; rules</button>
+      <button type="button" data-aisec="grokbot" aria-pressed="false">Grok Bot playbook</button>
+      <button type="button" data-aisec="crm" aria-pressed="false">CRM &amp; tool setup</button>
+      <button type="button" data-aisec="prompts" aria-pressed="false">Prompt library</button>
+      <button type="button" data-aisec="xnotes" aria-pressed="false">Field notes from X</button>
+    </div>
+
+    <!-- 1. THE AI SALES REP STACK & ARCHITECTURE -->
+    <div class="ai-sec" data-aisec-block="stack">
+      <div class="ai-sec-head">
+        <h3>1. The 6-Layer AI Sales Rep Stack</h3>
+        <p>Don't collect 30 disconnected tools. Top 2026 reps wire six clean layers together so context flows automatically from prospecting to call to CRM to follow-up.</p>
+      </div>
+
+      <div class="stack-grid">
+        <div class="layer-card">
+          <span class="layer-num">Layer 01 · Source of Truth</span>
+          <h4>CRM</h4>
+          <p>Holds every account, contact, deal stage, monthly volume, underwriting status, and next step. Everything else reads from and logs back here.</p>
+          <div class="layer-tools"><span class="tag">Salesforce</span><span class="tag">HubSpot</span><span class="tag">Close</span></div>
+        </div>
+        <div class="layer-card">
+          <span class="layer-num">Layer 02 · Ground Truth</span>
+          <h4>Call Capture</h4>
+          <p>Records discovery, demos, and onboarding calls so AI pulls exact buyer quotes, pain points, and commitments instead of 3-word rep notes.</p>
+          <div class="layer-tools"><span class="tag">Fathom</span><span class="tag">Read.ai</span><span class="tag">Gong</span></div>
+        </div>
+        <div class="layer-card">
+          <span class="layer-num">Layer 03 · Context &amp; Triggers</span>
+          <h4>Enrichment &amp; Signals</h4>
+          <p>Surfaces who to call and why now: offer pricing, checkout tech stack, hiring spikes, funding, and active X posts.</p>
+          <div class="layer-tools"><span class="tag">Clay</span><span class="tag">Apollo</span><span class="tag">ZoomInfo</span><span class="tag">X</span></div>
+        </div>
+        <div class="layer-card">
+          <span class="layer-num">Layer 04 · Execution</span>
+          <h4>Outreach &amp; Comms</h4>
+          <p>Where deals actually move: email recaps, shared Slack Connect onboarding channels, WhatsApp check-ins, and X DMs.</p>
+          <div class="layer-tools"><span class="tag">Gmail</span><span class="tag">Slack</span><span class="tag">WhatsApp</span><span class="tag">X</span></div>
+        </div>
+        <div class="layer-card">
+          <span class="layer-num">Layer 05 · Memory &amp; Schedule</span>
+          <h4>Calendar &amp; Notes</h4>
+          <p>Triggers pre-call briefs before every booked meeting and stores daily to-do docs, event trackers, and deal playbooks.</p>
+          <div class="layer-tools"><span class="tag">Google Calendar</span><span class="tag">Google Drive</span><span class="tag">Notion</span></div>
+        </div>
+        <div class="layer-card">
+          <span class="layer-num">Layer 06 · Orchestration</span>
+          <h4>AI Operator Layer</h4>
+          <p>Ties layers 1–5 together. Reads your calendar, pulls prospect context, summarizes calls, drafts emails, and flags stale deals.</p>
+          <div class="layer-tools"><span class="tag good">Grok Bot</span><span class="tag">MCP Connectors</span><span class="tag">Webhooks</span></div>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:14px">
+        <div class="ai-card">
+          <h4>The Sequencing Rule: Read &rarr; Draft &rarr; Act</h4>
+          <ul class="clean">
+            <li><strong>Phase 1 — Read:</strong> Start with research, pre-call briefs, and transcript summaries. Zero risk, instant time savings.</li>
+            <li><strong>Phase 2 — Draft:</strong> Let AI draft follow-up emails, Slack updates, and CRM note summaries. You review and hit send.</li>
+            <li><strong>Phase 3 — Act (Narrowly):</strong> Automate activity logging and reminders, but keep <strong>deal stage, forecast, and external sends</strong> under your approval.</li>
+          </ul>
+        </div>
+        <div class="ai-card">
+          <h4>Three Rules That Keep AI Accurate</h4>
+          <ul class="clean">
+            <li><strong>Dirty CRM = broken AI:</strong> If stage, next step, and close date are stale, AI recaps and pipeline alerts will be wrong.</li>
+            <li><strong>Draft-first on outbound:</strong> You can undo a CRM field edit; you can't unsend a hallucinated email or DM to a live prospect.</li>
+            <li><strong>Anchor to raw sources:</strong> Feed real transcripts, real websites, and real X posts — never let AI guess fees, approvals, or prospect stats.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. GROK BOT PLAYBOOK FOR SALES REPS -->
+    <div class="ai-sec" data-aisec-block="grokbot">
+      <div class="ai-sec-head">
+        <h3>2. Grok Bot Playbook for Sales Reps</h3>
+        <p>Turn Grok Bot into your daily AE operating system. Connect your tools once, set a handful of recurring routines, and stop opening 5 tabs before every call.</p>
+      </div>
+
+      <div class="ai-card" style="margin-bottom:14px">
+        <h4>What to Connect First</h4>
+        <p class="muted">Wire these connectors in Grok Bot settings so every brief and draft pulls real context instead of copy-pasted snippets:</p>
+        <div class="layer-tools" style="margin-top:8px">
+          <span class="tag">Gmail (Work)</span>
+          <span class="tag">Google Calendar</span>
+          <span class="tag">Google Drive</span>
+          <span class="tag">Slack</span>
+          <span class="tag">Notion</span>
+          <span class="tag">X (Public &amp; Profile)</span>
+          <span class="tag good">CRM (Salesforce / HubSpot / Close)</span>
+          <span class="tag">ZoomInfo / Enrichment</span>
+        </div>
+        <p class="note"><strong>Pro tip:</strong> Keep your daily follow-up doc (like your dated Drive doc or "DECEMBER" prospect notes) and your Commas sales playbook linked in Drive or Notion so Grok Bot always references your live pipeline and rules.</p>
+      </div>
+
+      <div class="routine-list">
+        <div class="routine">
+          <div class="routine-top">
+            <h4>1. Daily 8:30 AM Morning Brief</h4>
+            <span class="routine-when">Weekdays · 8:30 AM ET</span>
+          </div>
+          <p>Scans today's Google Calendar calls, unread Gmail threads from active prospects, urgent Slack Connect messages, and open tasks from yesterday's Drive to-do doc. Outputs a 60-second action list: who you're talking to, who's waiting on you, and your top 3 money-making follow-ups before Daily StandUp.</p>
+        </div>
+        <div class="routine">
+          <div class="routine-top">
+            <h4>2. Automatic Pre-Call Prep (15–30 Min Before Calls)</h4>
+            <span class="routine-when">Before every discovery &amp; demo</span>
+          </div>
+          <p>Pulls the prospect's website, checkout/offer price, recent X posts, prior Gmail threads, and current CRM stage. Hands you a 1-page brief: business model, likely payment leak (declines, pay-in-full drop-off, disputes, or reserves), and 3 sharp discovery questions.</p>
+        </div>
+        <div class="routine">
+          <div class="routine-top">
+            <h4>3. Post-Call Recap &rarr; CRM + Follow-Up Draft</h4>
+            <span class="routine-when">Within 15 min after every call</span>
+          </div>
+          <p>Takes your Fathom or Read.ai recap and produces three clean outputs in one pass: (1) structured CRM update (offer, monthly volume, pain, blocker, dated next step), (2) a tight follow-up email draft in English or Spanish ready for your review, and (3) a Slack Connect onboarding checklist if they're moving to setup.</p>
+        </div>
+        <div class="routine">
+          <div class="routine-top">
+            <h4>4. Weekly Stale-Deal &amp; Pipeline Hygiene Sweep</h4>
+            <span class="routine-when">Fridays · 2:00 PM ET</span>
+          </div>
+          <p>Flags every open opportunity with no reply in 5+ days, missing next-step dates, or stalled BNPL documents (bank PDFs, ID verification). Suggests a specific, non-pushy re-engagement angle for each deal so nothing quietly dies in your pipeline.</p>
+        </div>
+        <div class="routine">
+          <div class="routine-top">
+            <h4>5. Call Transcript Coaching &amp; Objection Audit</h4>
+            <span class="routine-when">Weekly · Before Call Calibration</span>
+          </div>
+          <p>Audits 2–3 Fathom/Read.ai transcripts from the week: talk-to-listen ratio, whether you quantified the revenue leak before pitching, how you handled rate or BNPL fee pushback, and 2 exact phrases to sharpen on Monday.</p>
+        </div>
+      </div>
+
+      <div class="ai-card" style="margin-top:14px">
+        <h4>Multi-Bot Specialization (Optional Level-Up)</h4>
+        <p class="muted">Instead of stuffing everything into one noisy thread, split your workflow across focused Grok Bot routines or dedicated workspaces:</p>
+        <div class="grid" style="margin-top:10px">
+          <div>
+            <p><strong>Call Prep Bot:</strong> Calendar + Web + X + CRM. Only job is 5-minute pre-call briefs.</p>
+            <p><strong>Outbound &amp; X Bot:</strong> X + Enrichment. Finds high-ticket sellers talking about checkout, Stripe holds, or scaling and drafts personalized openers.</p>
+          </div>
+          <div>
+            <p><strong>Pipeline &amp; Follow-Up Bot:</strong> Gmail + Slack + Fathom + CRM. Turns call recaps into drafts and chases quiet deals.</p>
+            <p><strong>Competitive &amp; Payments Intel Bot:</strong> Tracks processor news, BNPL changes, and objection patterns to keep your Second Brain sharp.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. CONNECTING CRMS & TOOLS -->
+    <div class="ai-sec" data-aisec-block="crm">
+      <div class="ai-sec-head">
+        <h3>3. Connecting CRMs &amp; Sales Tools (Step-by-Step)</h3>
+        <p>How to wire Salesforce, HubSpot, Close, call recorders, and enrichment tools into your AI workflow — even if your admin restricts direct writes.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>CRM</th>
+              <th>Best Connection Path</th>
+              <th>Fallback / Admin-Locked Path</th>
+              <th>Fields to Keep Clean for AI</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Salesforce</strong><br><span class="tag good">Commas Team</span></td>
+              <td>Native Salesforce OAuth / MCP connector (read accounts, opps, underwriting status, log tasks/notes).</td>
+              <td>Zapier / Make / n8n webhook to log call summaries as Tasks, or weekly filtered report CSV export for pipeline sweeps.</td>
+              <td>Stage, Close Date, Est. Monthly Volume, Underwriting Status, Primary Pain, Next Step + Date, Decision Maker.</td>
+            </tr>
+            <tr>
+              <td><strong>HubSpot</strong></td>
+              <td>Official HubSpot MCP / OAuth connector (search contacts, deals, notes, and engagement timeline).</td>
+              <td>HubSpot Private App API token via Make/n8n to push Fathom summaries straight into Deal Notes.</td>
+              <td>Deal Stage, Amount, Last Activity Date, Offer Price, Current Processor, Next Step, Lead Source.</td>
+            </tr>
+            <tr>
+              <td><strong>Close</strong></td>
+              <td>Close API key connected via Zapier, Make, or n8n (great for high-velocity calling + email + SMS workflows).</td>
+              <td>Smart View export or Zapier trigger on "Call Completed" &rarr; AI summary &rarr; Close Note + draft email.</td>
+              <td>Lead Status, Opportunity Value, Custom Field: Ticket Size, Blocker, Follow-Up Task Date.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid" style="margin-top:14px">
+        <div class="ai-card">
+          <h4>Wiring Fathom / Read.ai &rarr; CRM &amp; Drafts</h4>
+          <ol class="flow" style="margin-top:8px">
+            <li><strong>Auto-record every Zoom &amp; Google Meet</strong>Turn on auto-join for external prospect calls so transcripts are never missed.</li>
+            <li><strong>Route recap to one place</strong>Send Fathom/Read.ai summaries to a dedicated Gmail label, Slack channel, or Zapier/n8n webhook.</li>
+            <li><strong>Extract structured fields</strong>Run the Post-Call prompt to pull pain, volume, objections, and agreed next step with date.</li>
+            <li><strong>Log &amp; draft (human-in-the-loop)</strong>Paste/sync notes to CRM and review the drafted follow-up email before sending within 1 hour.</li>
+          </ol>
+        </div>
+        <div class="ai-card">
+          <h4>Wiring Clay / Apollo / ZoomInfo for Signals</h4>
+          <ol class="flow" style="margin-top:8px">
+            <li><strong>Define 2–3 high-intent triggers</strong>Examples: high-ticket offers ($1.5k+), scaling ad spend, hiring closers, or posting about processor holds/chargebacks.</li>
+            <li><strong>Waterfall enrich in Clay or Apollo</strong>Verify founder/decision-maker email, X handle, site URL, and checkout stack before outreach.</li>
+            <li><strong>Tier accounts (T1 / T2 / T3)</strong>T1 dream accounts get deep AI research + custom Loom/X DM; T2–T3 get clean signal-based personalization.</li>
+            <li><strong>Sync winners to CRM</strong>Only push qualified, enriched leads into CRM so your database stays clean and AI scoring stays sharp.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="check-box" id="ai-crm-checklist">
+        <div class="check-head">
+          <h4>CRM-to-AI Setup Checklist <span class="muted" id="ai-check-count">(0 / 8 done)</span></h4>
+          <button type="button" class="btn ghost" id="ai-check-reset">Reset</button>
+        </div>
+        <div class="check-bar"><span id="ai-check-bar"></span></div>
+        <label class="check-item"><input type="checkbox" data-chk="c1"><span>Connected work Gmail, Google Calendar, and Google Drive to Grok Bot</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="c2"><span>Connected Slack so Grok Bot can read prospect &amp; onboarding channel context</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="c3"><span>Connected CRM (Salesforce / HubSpot / Close) or set up webhook/CSV export path</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="c4"><span>Standardized 6 core CRM fields: Stage, Volume, Pain, Blocker, Next Step, Next Step Date</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="c5"><span>Enabled Fathom or Read.ai auto-recaps on Zoom &amp; Google Meet calls</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="c6"><span>Set up an 8:30 AM weekday Morning Brief routine</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="c7"><span>Tested the Pre-Call Brief and Post-Call Follow-Up prompts on a live deal</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="c8"><span>Set a Friday afternoon Stale-Deal Hygiene sweep (5+ days quiet)</span></label>
+      </div>
+    </div>
+
+    <!-- 4. COPY-PASTE PROMPT & WORKFLOW LIBRARY -->
+    <div class="ai-sec" data-aisec-block="prompts">
+      <div class="ai-sec-head">
+        <h3>4. Copy-Paste AE Prompt Library</h3>
+        <p>Tested prompts built for high-ticket payments &amp; B2B AEs. Filter by stage, click Copy, fill in the brackets, and run.</p>
+      </div>
+
+      <div class="chips" id="ai-prompt-filters" role="group" aria-label="Filter prompts by stage">
+        <button type="button" class="chip" data-pcat="all" aria-pressed="true">All (8)</button>
+        <button type="button" class="chip" data-pcat="prep" aria-pressed="false">Call Prep</button>
+        <button type="button" class="chip" data-pcat="followup" aria-pressed="false">Follow-Up &amp; CRM</button>
+        <button type="button" class="chip" data-pcat="outbound" aria-pressed="false">Outbound &amp; X</button>
+        <button type="button" class="chip" data-pcat="coaching" aria-pressed="false">Coaching &amp; Pipeline</button>
+      </div>
+
+      <div id="ai-prompts-list"></div>
+    </div>
+
+    <!-- 5. FIELD NOTES FROM X -->
+    <div class="ai-sec" data-aisec-block="xnotes">
+      <div class="ai-sec-head">
+        <h3>5. Field Notes from X (Verified Operator Playbooks)</h3>
+        <p>Real posts from GTM engineers, founders, and sales operators running AI in live pipelines. Every link below is verified from X.</p>
+      </div>
+
+      <div class="x-grid">
+        <article class="x-card">
+          <div class="x-meta">
+            <a class="x-handle" href="https://x.com/romanbuildsaas/status/2098773285173404067" target="_blank" rel="noopener">@romanbuildsaas</a>
+            <span>40 likes · 47 bookmarks · Sep 2026</span>
+          </div>
+          <h4>Grok Bot qualifying signups &rarr; Slack briefings for reps</h4>
+          <p>Uses Grok Bot to analyze every new signup, identify who's worth contacting, and push a short Slack briefing to each sales rep explaining why the lead fits — helping 2 reps run 80+ demos/week.</p>
+          <div class="x-takeaway"><strong>Commas angle:</strong> Route inbound applications or warm X leads into a quick Grok Bot brief (offer price, volume clues, website) dropped straight into Slack before you call.</div>
+          <a class="x-link" href="https://x.com/romanbuildsaas/status/2098773285173404067" target="_blank" rel="noopener">Open post on X &rarr;</a>
+        </article>
+
+        <article class="x-card">
+          <div class="x-meta">
+            <a class="x-handle" href="https://x.com/fivosaresti/status/2041954304412586175" target="_blank" rel="noopener">@fivosaresti</a>
+            <span>311 likes · 766 bookmarks · Apr 2026</span>
+          </div>
+          <h4>5-stage 2026 outbound engine (1 GTM engineer + 1 rep)</h4>
+          <p>Starts with ICP + signal plays (website visitors, closed-lost reopens), routes Apollo/scraped data into Clay to dedupe and qualify with AI agents, and A/B tests 4 copy variants built on Positioning, Offer, and Personalization.</p>
+          <div class="x-takeaway"><strong>Commas angle:</strong> Reopen closed-lost sellers from 60–90 days ago with a fresh signal (new offer launch, ad push, or high-ticket cohort) instead of cold-blasting random lists.</div>
+          <a class="x-link" href="https://x.com/fivosaresti/status/2041954304412586175" target="_blank" rel="noopener">Open post on X &rarr;</a>
+        </article>
+
+        <article class="x-card">
+          <div class="x-meta">
+            <a class="x-handle" href="https://x.com/dan__rosenthal/status/2084640570329215214" target="_blank" rel="noopener">@dan__rosenthal</a>
+            <span>113 likes · 258 bookmarks · Aug 2026</span>
+          </div>
+          <h4>Account tiering decides how much AI personalization you spend</h4>
+          <p>Across 250+ B2B companies, top teams tier accounts T1–T3 before manual outbound. Tiering dictates how deep the AI research goes and which channels (phone, email, social, video) the rep works.</p>
+          <div class="x-takeaway"><strong>Commas angle:</strong> Spend deep pre-call research and custom Looms on $50k+/mo T1 sellers; use fast templated check-ins for smaller T3 leads.</div>
+          <a class="x-link" href="https://x.com/dan__rosenthal/status/2084640570329215214" target="_blank" rel="noopener">Open post on X &rarr;</a>
+        </article>
+
+        <article class="x-card">
+          <div class="x-meta">
+            <a class="x-handle" href="https://x.com/fivosaresti/status/2063259699034673458" target="_blank" rel="noopener">@fivosaresti</a>
+            <span>26 likes · 30 bookmarks · Jun 2026</span>
+          </div>
+          <h4>95% of sales tools sit unused — trim to what moves pipeline</h4>
+          <p>The average 50-person team pays for 30–50 GTM tools. Maps the lean categories that actually matter: Signals (Clay), Enrichment (Apollo/Findymail), Comms (Gmail/Slack/Loom), Automation (n8n), Dictation (Wispr Flow), and Docs (Drive/Notion).</p>
+          <div class="x-takeaway"><strong>Commas angle:</strong> Don't add another app unless it removes a daily bottleneck. Master Gmail + Calendar + Drive + Slack + Fathom + Salesforce + Grok Bot first.</div>
+          <a class="x-link" href="https://x.com/fivosaresti/status/2063259699034673458" target="_blank" rel="noopener">Open post on X &rarr;</a>
+        </article>
+
+        <article class="x-card">
+          <div class="x-meta">
+            <a class="x-handle" href="https://x.com/unik45_/status/2129956110899851285" target="_blank" rel="noopener">@unik45_</a>
+            <span>4 likes · 6 bookmarks · Dec 2026</span>
+          </div>
+          <h4>Pull CRM ground truth from transcripts, not manual rep notes</h4>
+          <p>Reps hate data entry and manual CRM notes are often incomplete. Wiring raw call transcripts, email threads, and Slack into a unified "Revenue Brain" captures real buyer objections and commitments automatically.</p>
+          <div class="x-takeaway"><strong>Commas angle:</strong> Always feed your Fathom/Read.ai recap into your Post-Call prompt so exact buyer quotes and next steps land in Salesforce cleanly.</div>
+          <a class="x-link" href="https://x.com/unik45_/status/2129956110899851285" target="_blank" rel="noopener">Open post on X &rarr;</a>
+        </article>
+
+        <article class="x-card">
+          <div class="x-meta">
+            <a class="x-handle" href="https://x.com/unik45_/status/2126162691618410968" target="_blank" rel="noopener">@unik45_</a>
+            <span>5 likes · 4 bookmarks · Nov 2026</span>
+          </div>
+          <h4>Stop opening 5 tabs before every sales call</h4>
+          <p>When reps bounce across five tools before a call, they burn 40 minutes and still miss current terms or context. One clean second brain beats another bloated CRM dashboard.</p>
+          <div class="x-takeaway"><strong>Commas angle:</strong> Keep your Second Brain + Grok Bot pre-call brief as your single pre-call screen so you walk into every discovery call calm and prepared.</div>
+          <a class="x-link" href="https://x.com/unik45_/status/2126162691618410968" target="_blank" rel="noopener">Open post on X &rarr;</a>
+        </article>
+
+        <article class="x-card">
+          <div class="x-meta">
+            <a class="x-handle" href="https://x.com/AdamrahmanGTM/status/2077123753234874791" target="_blank" rel="noopener">@AdamrahmanGTM</a>
+            <span>7 likes · 9 bookmarks · Jul 2026</span>
+          </div>
+          <h4>AI agents for inbound qualification &amp; closed-lost mining</h4>
+          <p>Modern teams let AI qualify form-fills and route leads in minutes, while sales-intelligence agents mine call transcripts for objection trends and closed-lost patterns.</p>
+          <div class="x-takeaway"><strong>Commas angle:</strong> Once a month, feed 5 lost-deal transcripts into Grok Bot to spot the #1 objection costing you closes and update your Objections tab.</div>
+          <a class="x-link" href="https://x.com/AdamrahmanGTM/status/2077123753234874791" target="_blank" rel="noopener">Open post on X &rarr;</a>
+        </article>
+
+        <article class="x-card">
+          <div class="x-meta">
+            <a class="x-handle" href="https://x.com/Ajoke_Onibata/status/2132127899503169814" target="_blank" rel="noopener">@Ajoke_Onibata</a>
+            <span>9 likes · 2 bookmarks · Dec 2026</span>
+          </div>
+          <h4>Simple webhook blueprint: Lead &rarr; AI Score &rarr; CRM &rarr; Slack &rarr; Stale Follow-Ups</h4>
+          <p>A clean no-fluff automation loop: webhook receives a lead, AI scores ICP fit, logs it in CRM, alerts Slack for 70+ scores, and drafts follow-ups for stale deals.</p>
+          <div class="x-takeaway"><strong>Commas angle:</strong> Even without custom engineering, you can mirror this exact loop with Zapier/n8n + Grok Bot for inbound leads and stalled applications.</div>
+          <a class="x-link" href="https://x.com/Ajoke_Onibata/status/2132127899503169814" target="_blank" rel="noopener">Open post on X &rarr;</a>
+        </article>
+
+        <article class="x-card">
+          <div class="x-meta">
+            <a class="x-handle" href="https://x.com/John_Vance/status/2061816346682270070" target="_blank" rel="noopener">@John_Vance</a>
+            <span>9 likes · 6 bookmarks · Jun 2026</span>
+          </div>
+          <h4>Clone your best sales calls into a repeatable AI playbook</h4>
+          <p>Feed your best discovery questions, objection pivots, and winning call transcripts into your AI assistant so every prep brief and follow-up mirrors your A-game.</p>
+          <div class="x-takeaway"><strong>Commas angle:</strong> Save your top 3 closed-won Fathom transcripts in Drive and tell Grok Bot to grade new calls against your own best version.</div>
+          <a class="x-link" href="https://x.com/John_Vance/status/2061816346682270070" target="_blank" rel="noopener">Open post on X &rarr;</a>
+        </article>
+
+        <article class="x-card">
+          <div class="x-meta">
+            <a class="x-handle" href="https://x.com/ryan_caldbeck/status/2044574134324391953" target="_blank" rel="noopener">@ryan_caldbeck</a>
+            <span>9 likes · 6 bookmarks · Apr 2026</span>
+          </div>
+          <h4>Use AI across the whole AE motion, not as a novelty</h4>
+          <p>Top BDRs and AEs treat AI as a full-motion force multiplier — call prep, research, sequencing, and follow-up — rather than opening a chat window once a week.</p>
+          <div class="x-takeaway"><strong>Commas angle:</strong> Build the habit around 3 daily triggers: Morning Brief (8:30 AM), Pre-Call Brief (before every Zoom), and Post-Call Draft (within 15 min).</div>
+          <a class="x-link" href="https://x.com/ryan_caldbeck/status/2044574134324391953" target="_blank" rel="noopener">Open post on X &rarr;</a>
+        </article>
+      </div>
+
+      <div class="ok" style="margin-top:16px">
+        <strong>Living library — drop in your X finds:</strong> Whenever you spot a sharp X thread, prompt, or CRM workflow, send the link to Grok Bot and say <em>"add this to AI for Reps"</em>. It will extract the operator takeaway, tailor it to Commas, and add a new card right here.
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="foot wrap" style="padding: 0 20px 40px;">
@@ -559,6 +999,10 @@
   tabs.forEach(t => t.addEventListener("click", () => show(t.dataset.tab)));
   const start = location.hash.replace("#", "");
   if (start && document.getElementById(start) && document.getElementById(start).classList.contains("panel")) show(start);
+  window.addEventListener("hashchange", () => {
+    const h = location.hash.replace("#", "");
+    if (h && document.getElementById(h) && document.getElementById(h).classList.contains("panel")) show(h);
+  });
 
   // Follow-up library
   const T = [
@@ -1022,6 +1466,236 @@ At {{price}}, here's what the seller side looks like, and I'll send the exact nu
   render();
 })();
 
+
+// ==================== AI FOR REPS HUB ====================
+(function(){
+  const root = document.getElementById("ai-for-reps");
+  if (!root) return;
+
+  // Sub-section switcher
+  const subBtns = [...root.querySelectorAll(".ai-subnav button")];
+  const subBlocks = [...root.querySelectorAll("[data-aisec-block]")];
+  subBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.aisec;
+      subBtns.forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+      subBlocks.forEach(blk => {
+        blk.classList.toggle("hidden", target !== "all" && blk.dataset.aisecBlock !== target);
+      });
+    });
+  });
+
+  // Prompt Library
+  const PROMPTS = [
+    {
+      id: "P1", cat: "prep", badge: "Call Prep",
+      title: "1. Pre-Call 5-Minute Intelligence Brief",
+      use: "Run 15–30 minutes before any discovery or demo call.",
+      text: `Prep me for my call with [PROSPECT NAME] at [COMPANY] ([WEBSITE URL], X: @[HANDLE]).
+Check their website, recent X posts, our past Gmail threads, and their CRM record.
+Give me a tight 1-page brief:
+1. What they sell, price point(s), and how buyers currently check out.
+2. Likely revenue leaks (failed renewals, pay-in-full drop-off, disputes, reserves, or processor friction).
+3. Any recent news, launches, or X posts I can reference naturally in the first 60 seconds.
+4. 3 sharp discovery questions to quantify the leak before I pitch.
+Keep it scannable — bullet points only. Do not guess facts you cannot verify.`
+    },
+    {
+      id: "P2", cat: "followup", badge: "Follow-Up & CRM",
+      title: "2. Post-Call Recap -> CRM Notes + Follow-Up Draft",
+      use: "Paste your Fathom or Read.ai summary right after hanging up.",
+      text: `Here is my Fathom/Read.ai recap from today's call with [PROSPECT NAME] at [COMPANY]:
+[PASTE RECAP OR TRANSCRIPT]
+
+Produce three outputs:
+1) CRM UPDATE (structured bullets):
+   - Offer & ticket size:
+   - Est. monthly volume:
+   - Primary payment pain (use their exact words):
+   - Current processor / setup:
+   - Decision maker & blockers:
+   - Agreed next step + owner + date:
+2) FOLLOW-UP EMAIL DRAFT (plain English, under 140 words, or Spanish if the call was in Spanish):
+   - Recap what I heard in 2–3 bullets, confirm the agreed next step and date, zero fluff, no unconfirmed rates or approval promises.
+3) INTERNAL SLACK CHECKLIST (3 bullets max) if they are moving to onboarding or BNPL application.`
+    },
+    {
+      id: "P3", cat: "followup", badge: "Follow-Up & CRM",
+      title: "3. Stale Deal Revival (Ghosting / No-Show / Stalled Docs)",
+      use: "Use when a qualified prospect goes quiet for 5+ days or stalls on underwriting docs.",
+      text: `Draft 2 short re-engagement messages (one email under 75 words, one Slack/WhatsApp/text under 35 words) for [PROSPECT NAME] at [COMPANY].
+Context:
+- Last touch: [DATE & WHAT HAPPENED]
+- Main pain they shared: [PAIN, e.g., buyers dropping at pay-in-full checkout / bank PDF still missing]
+- Goal: Get a simple yes/no or a 10-minute working call to unblock [SPECIFIC ITEM].
+Tone: calm operator, zero guilt-tripping, no "just checking in" or "bumping this to the top of your inbox."`
+    },
+    {
+      id: "P4", cat: "coaching", badge: "Coaching & Pipeline",
+      title: "4. Call Transcript Self-Coaching & Objection Audit",
+      use: "Run on 2–3 Fathom/Read.ai transcripts each week before Call Calibration.",
+      text: `Audit this sales call transcript like a top-1% VP of Sales coaching an AE:
+[PASTE TRANSCRIPT]
+
+Score me 1–10 and give blunt, specific feedback on:
+1. Talk-to-listen ratio and whether I pitched too early.
+2. Did I quantify the dollar size of their leak (declines, lost pay-in-full buyers, disputes, holds) before showing the solution?
+3. Every objection or hesitation I missed or answered weakly — write the exact 2-sentence response I should have used instead.
+4. Did I lock a concrete, dated next step owned by a named person?
+End with the 2 highest-leverage changes for my next call.`
+    },
+    {
+      id: "P5", cat: "outbound", badge: "Outbound & X",
+      title: "5. X / Social Selling Outbound Personalization",
+      use: "Turn a prospect's live X post or offer page into a non-spammy DM or email opener.",
+      text: `Read [PROSPECT NAME]'s X profile (@[HANDLE]) and offer page ([URL]).
+Write 3 ultra-short outreach openers (1 for X DM under 40 words, 2 for cold email under 70 words):
+- Anchor line 1 to a specific post, launch, or checkout detail they actually published.
+- Connect it to one concrete payments lever (recovering failed renewals, capturing buyers who can't pay in full, or reducing single-processor risk).
+- End with a low-friction question (e.g. offering a quick leak audit), never a hard calendar link dump.
+No hype words, no fake compliments, no rate or approval promises.`
+    },
+    {
+      id: "P6", cat: "outbound", badge: "Outbound & X",
+      title: "6. Competitor / Switching Angle Builder",
+      use: "Prepare a calm, operator-level switching case when a prospect is locked into their current setup.",
+      text: `A prospect selling [OFFER TYPE] at [TICKET SIZE] doing roughly [MONTHLY VOLUME] currently uses [CURRENT PROCESSOR / PLATFORM] and says: "[THEIR OBJECTION, e.g. switching sounds painful / we already have a processor]."
+Build me a 4-part talk track:
+1. Validate their setup (never trash-talk the current provider).
+2. The hidden cost question that makes them check their own numbers (declines, reserves, pay-in-full drop-off, or support delays).
+3. A low-risk parallel or phased test path so switching doesn't feel like an all-or-nothing cliff.
+4. One clean question to earn the next step.
+Keep every claim accurate — no guaranteed rates, approval odds, or payout dates.`
+    },
+    {
+      id: "P7", cat: "coaching", badge: "Coaching & Pipeline",
+      title: "7. Weekly Forecast & Deal Risk Review",
+      use: "Run every Friday afternoon on your open CRM opportunities.",
+      text: `Review my open pipeline below (from Salesforce / CRM export or notes):
+[PASTE OPEN DEALS WITH STAGE, VOLUME, LAST ACTIVITY, NEXT STEP]
+
+Sort every deal into 3 buckets:
+- GREEN (clear pain, decision maker engaged, dated next step in <7 days)
+- YELLOW (missing a key detail, single-threaded, or 5+ days quiet — list the exact risk)
+- RED (stalled >14 days or no real urgency — recommend either a final breakup note or move to closed-lost)
+Then give me my Top 5 Monday morning actions ranked by revenue impact.`
+    },
+    {
+      id: "P8", cat: "outbound", badge: "Outbound & X",
+      title: "8. Referral Partner / Warm Intro Request Draft",
+      use: "Ask a happy seller, broker, or referral partner for a forwardable intro.",
+      text: `Draft a short, high-trust message to [PARTNER / CLIENT NAME] asking for an intro to [TARGET PERSON OR ICP, e.g. high-ticket agency/coaching founders doing $50k+/mo].
+Include:
+1) A 3-sentence note to [PARTNER NAME] thanking them and making it effortless to say yes or no.
+2) A 4-sentence forwardable blurb they can copy-paste directly to their friend (explaining in plain English how we help high-ticket sellers fix checkout drop-off, failed payments, and financing without sounding salesy).`
+    }
+  ];
+
+  const promptList = document.getElementById("ai-prompts-list");
+  const filterBtns = [...root.querySelectorAll("#ai-prompt-filters .chip")];
+  let activeCat = "all";
+
+  function renderPrompts() {
+    if (!promptList) return;
+    const items = activeCat === "all" ? PROMPTS : PROMPTS.filter(p => p.cat === activeCat);
+    promptList.innerHTML = items.map(p => `
+      <div class="prompt-card" data-pid="${p.id}">
+        <div class="prompt-head">
+          <h4>${p.title}</h4>
+          <span class="tag">${p.badge}</span>
+        </div>
+        <p class="prompt-use">${p.use}</p>
+        <pre class="prompt-pre"></pre>
+        <div class="btn-row">
+          <button type="button" class="btn ai-copy-btn" data-pid="${p.id}">Copy prompt</button>
+          <span class="status ai-copy-status"></span>
+        </div>
+      </div>
+    `).join("");
+    items.forEach(p => {
+      const card = promptList.querySelector(`[data-pid="${p.id}"]`);
+      if (!card) return;
+      card.querySelector(".prompt-pre").textContent = p.text;
+      const btn = card.querySelector(".ai-copy-btn");
+      const st = card.querySelector(".ai-copy-status");
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(p.text);
+          st.textContent = "Copied to clipboard.";
+        } catch (e) {
+          const ta = document.createElement("textarea");
+          ta.value = p.text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          st.textContent = "Copied.";
+        }
+        setTimeout(() => { st.textContent = ""; }, 2600);
+      });
+    });
+  }
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeCat = btn.dataset.pcat;
+      filterBtns.forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+      renderPrompts();
+    });
+  });
+  renderPrompts();
+
+  // CRM-to-AI Setup Checklist (localStorage persisted)
+  const CHK_KEY = "commas_ai_crm_checklist_v1";
+  const chkInputs = [...root.querySelectorAll('#ai-crm-checklist input[type="checkbox"]')];
+  const chkCount = document.getElementById("ai-check-count");
+  const chkBar = document.getElementById("ai-check-bar");
+  const chkReset = document.getElementById("ai-check-reset");
+
+  function loadChecklist() {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(CHK_KEY) || "{}"); } catch (e) {}
+    chkInputs.forEach(inp => {
+      inp.checked = Boolean(saved[inp.dataset.chk]);
+      inp.closest(".check-item").classList.toggle("done", inp.checked);
+    });
+    updateChecklistUI();
+  }
+
+  function saveChecklist() {
+    const data = {};
+    chkInputs.forEach(inp => { data[inp.dataset.chk] = inp.checked; });
+    try { localStorage.setItem(CHK_KEY, JSON.stringify(data)); } catch (e) {}
+  }
+
+  function updateChecklistUI() {
+    const done = chkInputs.filter(i => i.checked).length;
+    const total = chkInputs.length;
+    if (chkCount) chkCount.textContent = `(${done} / ${total} done)`;
+    if (chkBar) chkBar.style.width = total ? `${Math.round((done / total) * 100)}%` : "0%";
+  }
+
+  chkInputs.forEach(inp => {
+    inp.addEventListener("change", () => {
+      inp.closest(".check-item").classList.toggle("done", inp.checked);
+      saveChecklist();
+      updateChecklistUI();
+    });
+  });
+
+  if (chkReset) {
+    chkReset.addEventListener("click", () => {
+      chkInputs.forEach(inp => {
+        inp.checked = false;
+        inp.closest(".check-item").classList.remove("done");
+      });
+      saveChecklist();
+      updateChecklistUI();
+    });
+  }
+
+  loadChecklist();
+})();
 </script>
 </body>
 </html>
